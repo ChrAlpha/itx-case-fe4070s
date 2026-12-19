@@ -1,0 +1,8 @@
+loaded 1440 True 拖动进入三维视图 []
+verified 1440 True [] []
+loaded 390 True 拖动进入三维视图 []
+verified 390 True [] []
+Static views Error: no WebGL 2
+    at file:///workspaces/github/itx-case-fe4070s/.analysis4070/export/FE4070S.html:146:68
+loaded 1152 False 离线效果图 · 未启用 WebGL 2 []
+verified 1152 False [] []

@@ -1,0 +1,15 @@
+# Local environments, build products and original delivery workspace
+.venv/
+build/
+__pycache__/
+*.py[cod]
+.analysis4070/
+/4070-FE-layout-study/
+/4070-FE-layout-study.zip
+/4070-FE-concept-v01.zip
+
+# Editor and OS metadata
+.DS_Store
+*.swp
+
+.analysis-brief
