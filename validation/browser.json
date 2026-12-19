@@ -1,0 +1,51 @@
+[
+  {
+    "viewport": [
+      1440,
+      920
+    ],
+    "gl": true,
+    "groups": [
+      98,
+      90,
+      77,
+      103
+    ],
+    "exceptions": [],
+    "network_requests": [],
+    "static_views": 12,
+    "calculator_scenarios": 4,
+    "source_links": 16
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "gl": true,
+    "groups": [
+      98,
+      90,
+      77,
+      103
+    ],
+    "exceptions": [],
+    "network_requests": [],
+    "static_views": 12,
+    "calculator_scenarios": 4,
+    "source_links": 16
+  },
+  {
+    "viewport": [
+      1152,
+      800
+    ],
+    "gl": false,
+    "groups": [],
+    "exceptions": [],
+    "network_requests": [],
+    "static_views": 12,
+    "calculator_scenarios": 4,
+    "source_links": 16
+  }
+]

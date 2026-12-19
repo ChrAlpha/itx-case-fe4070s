@@ -1,0 +1,15 @@
+Original user request
+Reference Xikii FF04. A custom exposed RTX 4070 SUPER Founders Edition case should fit that card's design language, with intact SFX and Ryzen 7 7700. Lowest volume for one user, future compatibility unnecessary. Prior 4070-FE-concept-v01.zip is a sandwich study with excessive GPU-side waste and heat concerns. Evaluate a directly slotted GPU, rotated/upright SFX and taller CPU cooling, including different structures to establish credible volume targets.
+
+Confirmed boundaries
+The card is exposed, the components are RTX 4070 SUPER FE, Ryzen 7700 and SFX. Minimise volume for one person without future compatibility. No hardware changes, purchases or external communication are authorised here. Exact PSU is unknown and the user has yet to choose a layout.
+Engineering assumptions of these numerical layouts
+Preserve the original FE cooler and shroud for its visual language, and use a sealed standard SFX. The observed board is MSI MPG B650I EDGE WIFI.
+
+Frozen acceptance
+1 Explain an external volume range and every material assumption. Distinguish dimensioned concepts from measured, buildable hardware. Count fixed protrusions, internal power and stand where modeled. Compare original baseline with useful alternatives.
+2 Source key card, board, SFX, CPU cooler and power cable dimensions. Independently audit geometric reasoning and whether airflow statements overclaim. A theoretical minimum must be identified by its proven scope.
+3 Read STEP and GLB for numeric units and bounding boxes. UI must show dimensions consistently with those files. Geometry checks must state their limits.
+4 Offline HTML load with static fallback and actual 390 px and desktop screenshots. Switching all layouts, rotation, shell toggle, zones, explode, reset and calculator. No startup network request. A4 pages at exact A4 landscape with a 100 mm calibration line.
+5 No temperature, noise or PCIe-stability claim without physical evidence. All unresolved assembly and measurement issues must be visible.
+6 Deliverable directory read-only for reviewers. Reports go to .analysis4070/review-*.md. Complete first pass once and report all qualifying P0/P1 together. No style findings, no unrelated malformed local states. Each finding has file:line or PDF page, ordinary trigger, consequence, why current limitation fails to cover it, and a minimal fix. Zero findings is valid. Do not ask for a general implementation or recommend expanding the task.

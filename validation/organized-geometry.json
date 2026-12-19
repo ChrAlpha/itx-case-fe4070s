@@ -1,0 +1,96 @@
+{
+  "scope": "Nominal CAD and mesh geometry, excluding same-component internals and physical assembly validation.",
+  "models": {
+    "D77": {
+      "step_valid": true,
+      "step_solids": 610,
+      "glb_groups": 98,
+      "dimensions_mm": [
+        260,
+        202,
+        148
+      ],
+      "generated_part_bounds_match": true,
+      "contacts_including_power_endpoints": [
+        [
+          "Power_paths_illustrative",
+          "ATX24"
+        ],
+        [
+          "Power_paths_illustrative",
+          "Type5_plug_bodies"
+        ]
+      ],
+      "pairs_considered": 3739,
+      "broad_phase_overlaps": 63,
+      "frame_reservation_tests": 12,
+      "positive_volume_hits": []
+    },
+    "F59": {
+      "step_valid": true,
+      "step_solids": 514,
+      "glb_groups": 90,
+      "dimensions_mm": [
+        300,
+        65,
+        304
+      ],
+      "generated_part_bounds_match": true,
+      "contacts_including_power_endpoints": [
+        [
+          "Flat_power_paths",
+          "ATX24"
+        ],
+        [
+          "Flat_power_paths",
+          "Type5_plug_bodies"
+        ]
+      ],
+      "pairs_considered": 2978,
+      "broad_phase_overlaps": 42,
+      "frame_reservation_tests": 2,
+      "positive_volume_hits": []
+    },
+    "S56": {
+      "step_valid": true,
+      "step_solids": 435,
+      "glb_groups": 77,
+      "dimensions_mm": [
+        300,
+        107,
+        174
+      ],
+      "generated_part_bounds_match": true,
+      "contacts_including_power_endpoints": [],
+      "pairs_considered": 2182,
+      "broad_phase_overlaps": 32,
+      "frame_reservation_tests": 1,
+      "positive_volume_hits": []
+    },
+    "D77-vertical": {
+      "step_valid": true,
+      "step_solids": 615,
+      "glb_groups": 103,
+      "dimensions_mm": [
+        148,
+        202,
+        284
+      ],
+      "generated_part_bounds_match": true,
+      "contacts_including_power_endpoints": [
+        [
+          "Power_paths_illustrative",
+          "ATX24"
+        ],
+        [
+          "Power_paths_illustrative",
+          "Type5_plug_bodies"
+        ]
+      ],
+      "pairs_considered": 4204,
+      "broad_phase_overlaps": 71,
+      "frame_reservation_tests": 0,
+      "positive_volume_hits": []
+    }
+  }
+}

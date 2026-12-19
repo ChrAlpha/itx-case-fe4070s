@@ -1,0 +1,1162 @@
+{
+  "scope": "External AABB in mm, excluding detachable external plugs. Equipment layout only. Nominal not measured. No manufacturing fit, insertion, electrical, thermal or noise sign-off.",
+  "v01": {
+    "dims_mm": [
+      176,
+      108,
+      304
+    ],
+    "liters": 5.778432,
+    "air": {
+      "axis": "+Y",
+      "xz": [
+        59,
+        251
+      ],
+      "R": 46,
+      "y_start": 43,
+      "projected_ray_hits": [
+        {
+          "next_solid": "AM5_backplate",
+          "clear_mm": 12,
+          "projected_percent": 32.48
+        },
+        {
+          "next_solid": "board",
+          "clear_mm": 15,
+          "projected_percent": 67.52
+        }
+      ],
+      "open_percent": 0.0
+    },
+    "desk_cm2": 190.08
+  },
+  "direct": {
+    "dims_mm": [
+      260,
+      202,
+      148
+    ],
+    "liters": 7.77296,
+    "non_overlapping_boxes": {
+      "FE_body": [
+        [
+          12.5,
+          0,
+          23
+        ],
+        [
+          256,
+          41,
+          127
+        ]
+      ],
+      "FE_tongue": [
+        [
+          55,
+          36.7,
+          15
+        ],
+        [
+          143,
+          38.3,
+          23
+        ]
+      ],
+      "FE_retaining_tab": [
+        [
+          0.57,
+          1.3,
+          119.7
+        ],
+        [
+          12,
+          43.21,
+          120.6
+        ]
+      ],
+      "FE_bracket": [
+        [
+          11.64,
+          3,
+          0.53
+        ],
+        [
+          12.5,
+          41.74,
+          119.7
+        ]
+      ],
+      "GPU_20_elbow": [
+        [
+          136,
+          24,
+          127
+        ],
+        [
+          162,
+          55,
+          147
+        ]
+      ],
+      "B650I": [
+        [
+          14.5,
+          29.76,
+          9.9
+        ],
+        [
+          184.5,
+          199.76,
+          11.5
+        ]
+      ],
+      "AM5_backplate": [
+        [
+          54,
+          98,
+          6
+        ],
+        [
+          144,
+          183,
+          9.9
+        ]
+      ],
+      "AM5_and_IHS": [
+        [
+          71.5,
+          113,
+          11.5
+        ],
+        [
+          126.5,
+          168,
+          19.5
+        ]
+      ],
+      "NH_D9L": [
+        [
+          51.5,
+          93,
+          19.5
+        ],
+        [
+          146.5,
+          188,
+          129.5
+        ]
+      ],
+      "VRM_IO": [
+        [
+          13,
+          41.8,
+          11.5
+        ],
+        [
+          50,
+          185,
+          55
+        ]
+      ],
+      "EPS": [
+        [
+          23,
+          187,
+          11.5
+        ],
+        [
+          42,
+          199,
+          47
+        ]
+      ],
+      "DDR5_estimate": [
+        [
+          150.5,
+          54,
+          11.5
+        ],
+        [
+          167,
+          196,
+          57.5
+        ]
+      ],
+      "ATX24": [
+        [
+          169,
+          123,
+          11.5
+        ],
+        [
+          184,
+          175,
+          50
+        ]
+      ],
+      "M2": [
+        [
+          61,
+          45,
+          11.5
+        ],
+        [
+          143,
+          83,
+          34
+        ]
+      ],
+      "SFX": [
+        [
+          191.5,
+          99,
+          10.5
+        ],
+        [
+          255,
+          199,
+          135.5
+        ]
+      ],
+      "PSU_DC_24": [
+        [
+          191.5,
+          75,
+          10.5
+        ],
+        [
+          255,
+          99,
+          135.5
+        ]
+      ]
+    },
+    "pair_count": 120,
+    "conflicts": {},
+    "air": {
+      "axis": "+Y",
+      "xz": [
+        202,
+        75
+      ],
+      "R": 46,
+      "y_start": 41,
+      "projected_ray_hits": [
+        {
+          "next_solid": "DDR5_estimate",
+          "clear_mm": 13,
+          "projected_percent": 0.784
+        },
+        {
+          "next_solid": "PSU_DC_24",
+          "clear_mm": 34,
+          "projected_percent": 64.404
+        },
+        {
+          "next_solid": "ATX24",
+          "clear_mm": 82,
+          "projected_percent": 2.916
+        }
+      ],
+      "open_percent": 31.896
+    },
+    "sensitivity": [
+      {
+        "plug_plus_cable_depth_mm": 24,
+        "axis_clearance_mm": 34,
+        "disk": {
+          "axis": "+Y",
+          "xz": [
+            202,
+            75
+          ],
+          "R": 46,
+          "y_start": 41,
+          "projected_ray_hits": [
+            {
+              "next_solid": "DDR5_estimate",
+              "clear_mm": 13,
+              "projected_percent": 0.784
+            },
+            {
+              "next_solid": "PSU_DC_24",
+              "clear_mm": 34,
+              "projected_percent": 64.404
+            },
+            {
+              "next_solid": "ATX24",
+              "clear_mm": 82,
+              "projected_percent": 2.916
+            }
+          ],
+          "open_percent": 31.896
+        }
+      },
+      {
+        "plug_plus_cable_depth_mm": 29,
+        "axis_clearance_mm": 29,
+        "disk": {
+          "axis": "+Y",
+          "xz": [
+            202,
+            75
+          ],
+          "R": 46,
+          "y_start": 41,
+          "projected_ray_hits": [
+            {
+              "next_solid": "DDR5_estimate",
+              "clear_mm": 13,
+              "projected_percent": 0.784
+            },
+            {
+              "next_solid": "PSU_DC_24",
+              "clear_mm": 29,
+              "projected_percent": 64.404
+            },
+            {
+              "next_solid": "ATX24",
+              "clear_mm": 82,
+              "projected_percent": 2.916
+            }
+          ],
+          "open_percent": 31.896
+        }
+      },
+      {
+        "plug_plus_cable_depth_mm": 34,
+        "axis_clearance_mm": 24,
+        "disk": {
+          "axis": "+Y",
+          "xz": [
+            202,
+            75
+          ],
+          "R": 46,
+          "y_start": 41,
+          "projected_ray_hits": [
+            {
+              "next_solid": "DDR5_estimate",
+              "clear_mm": 13,
+              "projected_percent": 0.784
+            },
+            {
+              "next_solid": "PSU_DC_24",
+              "clear_mm": 24,
+              "projected_percent": 64.404
+            },
+            {
+              "next_solid": "ATX24",
+              "clear_mm": 82,
+              "projected_percent": 2.916
+            }
+          ],
+          "open_percent": 31.896
+        }
+      },
+      {
+        "plug_plus_cable_depth_mm": 39,
+        "axis_clearance_mm": 19,
+        "disk": {
+          "axis": "+Y",
+          "xz": [
+            202,
+            75
+          ],
+          "R": 46,
+          "y_start": 41,
+          "projected_ray_hits": [
+            {
+              "next_solid": "DDR5_estimate",
+              "clear_mm": 13,
+              "projected_percent": 0.784
+            },
+            {
+              "next_solid": "PSU_DC_24",
+              "clear_mm": 19,
+              "projected_percent": 64.404
+            },
+            {
+              "next_solid": "ATX24",
+              "clear_mm": 82,
+              "projected_percent": 2.916
+            }
+          ],
+          "open_percent": 31.896
+        }
+      }
+    ],
+    "solid_checks": {
+      "scope": "Pairs of CAD solids across component groups, and between individual chassis parts. Excludes same-hardware internals, decorative details within groups, free cable paths and fan rotor meshes. Nominal fit of reservations only.",
+      "pairs_considered": 3739,
+      "broad_phase_overlaps": 31,
+      "positive_volume_mm3": [],
+      "frame_vs_reservations_with_11mm_FE_radius": [],
+      "square_corner_counterexample_mm3": [
+        [
+          "Face_bezel",
+          "FE_body",
+          106.5516
+        ]
+      ],
+      "assumed_FE_radius_mm": 11,
+      "bezel_radius_mm": 12.2,
+      "minimum_FE_radius_at_1p5_gap_mm_zero_tolerance": 7.079
+    },
+    "exports": {
+      "step_valid": true,
+      "solid_count": 610,
+      "step_mm": [
+        [
+          -1.7763568394e-15,
+          -1.3528733688872308e-11,
+          -2.540190280342358e-12
+        ],
+        [
+          260.0,
+          202.00000000000003,
+          148.00000000000165
+        ]
+      ],
+      "glb_mm": [
+        [
+          -5.1070259232018874e-15,
+          -6.1062266023511365e-15,
+          -7.77156120546332e-15
+        ],
+        [
+          259.99999046325684,
+          202.00000703334808,
+          148.00000190734863
+        ]
+      ],
+      "glb_groups": 98,
+      "mesh_only_vs_other_groups": 412,
+      "contacts_including_endpoints": [
+        [
+          "Power_paths_illustrative",
+          "ATX24"
+        ],
+        [
+          "Power_paths_illustrative",
+          "Type5_plug_bodies"
+        ]
+      ]
+    },
+    "boundary": "Assume installed FE reaches 115.5 above the motherboard. Component face at 11.5, 20 including elbow and fit clearance, and a 1 mm local cover. Schematic 18.85 connector leaves 1.15 to the cover underside. Verify the seated connector, latch direction, rated cable and PSU type. Fan clearances exclude the complete wire bundle.",
+    "bare_reference": {
+      "description": "Assumes identical installed height and the 20 mm cable. 255.43 = 244 + 11.43 lip. Optimistic CEM pitch and primary envelope gives 197.85 across, whereas 162.26 + 37.5 gives 199.76 using the chosen conservative GPU overhang. Both omit frame and working allowances and are not buildable minima.",
+      "optimistic_mm": [
+        255.43,
+        197.85,
+        147
+      ],
+      "optimistic_L": 7.42891335,
+      "same_overhang_mm": [
+        255.43,
+        199.76,
+        147
+      ],
+      "same_overhang_L": 7.50063043
+    },
+    "regular_cable": {
+      "dims_mm": [
+        260,
+        202,
+        164
+      ],
+      "L": 8.61328
+    },
+    "height_stack_mm": {
+      "base_to_component_side": 11.5,
+      "assumed_seated": 115.5,
+      "clearance_including_elbow_and_fit_margin": 20,
+      "removable_local_cover": 1.0,
+      "total": 148
+    },
+    "crosswise_mm": {
+      "outer_face_to_slot": 37.5,
+      "slot_to_opposite_Mini_ITX_edge": 162.26,
+      "rear_tolerance_and_wall": 2.24,
+      "total": 202
+    },
+    "desk_cm2": 525.2,
+    "cooler_options": {
+      "rendered": "110 mm NH-D9L chromax.black, 95x95 footprint.",
+      "available_height_mm": 126.5,
+      "possible_same_volume": "125 mm NH-U9S chromax.black is CPU and motherboard approved by Noctua. Top gap around 1.5 mm. Not yet modeled and requires an actual installed-height and airflow check.",
+      "source": "https://www.noctua.at/en/products/nh-u9s-chromax-black/specifications"
+    }
+  },
+  "sandwich": {
+    "dims_mm": [
+      300,
+      107,
+      174
+    ],
+    "liters": 5.5854,
+    "non_overlapping_boxes": {
+      "FE_body": [
+        [
+          3,
+          1,
+          39.5
+        ],
+        [
+          246.5,
+          42,
+          143.5
+        ]
+      ],
+      "FE_tongue": [
+        [
+          116,
+          37.7,
+          143.5
+        ],
+        [
+          204,
+          39.3,
+          151.5
+        ]
+      ],
+      "FE_bracket": [
+        [
+          246.5,
+          4,
+          46.8
+        ],
+        [
+          247.36,
+          42.74,
+          165.97
+        ]
+      ],
+      "FE_tab": [
+        [
+          247,
+          2.3,
+          45.9
+        ],
+        [
+          258.43,
+          44.21,
+          46.8
+        ]
+      ],
+      "FE_36_power": [
+        [
+          97,
+          24,
+          3.5
+        ],
+        [
+          126,
+          40,
+          39.5
+        ]
+      ],
+      "riser_PCB": [
+        [
+          102,
+          30,
+          155
+        ],
+        [
+          213,
+          43,
+          157
+        ]
+      ],
+      "B650I": [
+        [
+          2,
+          60.9,
+          2
+        ],
+        [
+          172,
+          62.5,
+          172
+        ]
+      ],
+      "backplate": [
+        [
+          41.5,
+          57.9,
+          18.76
+        ],
+        [
+          131.5,
+          60.9,
+          103.76
+        ]
+      ],
+      "AM5": [
+        [
+          59,
+          62.5,
+          33.76
+        ],
+        [
+          114,
+          70.5,
+          88.76
+        ]
+      ],
+      "AXP90_X36": [
+        [
+          39,
+          70.5,
+          13.76
+        ],
+        [
+          134,
+          106.5,
+          108.76
+        ]
+      ],
+      "DDR5_low": [
+        [
+          138,
+          62.5,
+          5.76
+        ],
+        [
+          154.5,
+          101.5,
+          147.76
+        ]
+      ],
+      "SFX": [
+        [
+          173,
+          43,
+          72
+        ],
+        [
+          298,
+          106.5,
+          172
+        ]
+      ],
+      "PSU_DC": [
+        [
+          180,
+          44,
+          48
+        ],
+        [
+          290,
+          106,
+          72
+        ]
+      ]
+    },
+    "pair_count": 78,
+    "conflicts": {},
+    "air": {
+      "axis": "+Y",
+      "xz": [
+        57,
+        91.5
+      ],
+      "R": 46,
+      "y_start": 42,
+      "projected_ray_hits": [
+        {
+          "next_solid": "backplate",
+          "clear_mm": 15.9,
+          "projected_percent": 46.76
+        },
+        {
+          "next_solid": "B650I",
+          "clear_mm": 18.9,
+          "projected_percent": 53.24
+        }
+      ],
+      "open_percent": 0.0
+    },
+    "solid_checks": {
+      "scope": "Pairs of CAD solids across component groups, and between individual chassis parts. Excludes same-hardware internals, decorative details within groups, free cable paths and fan rotor meshes. Nominal fit of reservations only.",
+      "pairs_considered": 2182,
+      "broad_phase_overlaps": 7,
+      "positive_volume_mm3": [],
+      "frame_vs_reservations_with_11mm_FE_radius": [],
+      "square_corner_counterexample_mm3": [],
+      "assumed_FE_radius_mm": 11,
+      "bezel_radius_mm": 12.2,
+      "minimum_FE_radius_at_1p5_gap_mm_zero_tolerance": 7.079
+    },
+    "exports": {
+      "step_valid": true,
+      "solid_count": 435,
+      "step_mm": [
+        [
+          -1.86517468137e-14,
+          -2.914335439641036e-15,
+          -1.3216094885137863e-12
+        ],
+        [
+          300.0,
+          107.0,
+          174.00000000000003
+        ]
+      ],
+      "glb_mm": [
+        [
+          -2.211996504758612e-16,
+          -5.717648583437001e-15,
+          -4.930380891811839e-32
+        ],
+        [
+          300.00001192092896,
+          107.00000077486038,
+          173.99999499320984
+        ]
+      ],
+      "glb_groups": 77,
+      "mesh_only_vs_other_groups": 236,
+      "contacts_including_endpoints": []
+    },
+    "boundary": "Sideways orientation has GPU I/O toward +X, motherboard I/O toward -X and SFX AC upward. PCIe endpoint reservations only, opposing endpoints and the intervening ribbon remain unproven. Short DIMMs and compact 24-pin exit assumed. GPU-to-SFX clearance around 1 mm.",
+    "desk_cm2": 321
+  },
+  "flat": {
+    "dims_mm": [
+      300,
+      65,
+      304
+    ],
+    "liters": 5.928,
+    "non_overlapping_boxes": {
+      "FE_body": [
+        [
+          52.5,
+          1,
+          23
+        ],
+        [
+          296,
+          42,
+          127
+        ]
+      ],
+      "FE_tongue": [
+        [
+          95,
+          36,
+          15
+        ],
+        [
+          183,
+          38,
+          23
+        ]
+      ],
+      "FE_bracket": [
+        [
+          51.6,
+          2,
+          0.53
+        ],
+        [
+          52.5,
+          41,
+          120.6
+        ]
+      ],
+      "FE_tab": [
+        [
+          40.57,
+          1,
+          119.7
+        ],
+        [
+          51.6,
+          42.9,
+          120.6
+        ]
+      ],
+      "GPU_20_elbow": [
+        [
+          176,
+          21,
+          127
+        ],
+        [
+          202,
+          53,
+          147
+        ]
+      ],
+      "riser_PCB": [
+        [
+          85,
+          29,
+          9.5
+        ],
+        [
+          189,
+          43,
+          11.5
+        ]
+      ],
+      "riser_lower": [
+        [
+          63,
+          43,
+          11.5
+        ],
+        [
+          189,
+          63,
+          72
+        ]
+      ],
+      "riser_upper": [
+        [
+          42,
+          43,
+          72
+        ],
+        [
+          172,
+          63,
+          132
+        ]
+      ],
+      "B650I": [
+        [
+          2,
+          55.8,
+          132
+        ],
+        [
+          172,
+          57.4,
+          302
+        ]
+      ],
+      "AM5": [
+        [
+          59,
+          47.8,
+          215.24
+        ],
+        [
+          114,
+          55.8,
+          270.24
+        ]
+      ],
+      "AXP90_X47": [
+        [
+          39,
+          0.8,
+          195.24
+        ],
+        [
+          134,
+          47.8,
+          290.24
+        ]
+      ],
+      "SFX": [
+        [
+          173.5,
+          0.75,
+          202.5
+        ],
+        [
+          298.5,
+          64.25,
+          302.5
+        ]
+      ],
+      "PSU_DC": [
+        [
+          173.5,
+          1,
+          178.5
+        ],
+        [
+          298.5,
+          64,
+          202.5
+        ]
+      ]
+    },
+    "pair_count": 78,
+    "conflicts": {},
+    "air": {
+      "axis": "+Y",
+      "xz": [
+        242,
+        75
+      ],
+      "R": 46,
+      "y_start": 42,
+      "projected_ray_hits": [],
+      "open_percent": 100.0
+    },
+    "solid_checks": {
+      "scope": "Pairs of CAD solids across component groups, and between individual chassis parts. Excludes same-hardware internals, decorative details within groups, free cable paths and fan rotor meshes. Nominal fit of reservations only.",
+      "pairs_considered": 2978,
+      "broad_phase_overlaps": 16,
+      "positive_volume_mm3": [],
+      "frame_vs_reservations_with_11mm_FE_radius": [],
+      "square_corner_counterexample_mm3": [],
+      "assumed_FE_radius_mm": 11,
+      "bezel_radius_mm": 12.2,
+      "minimum_FE_radius_at_1p5_gap_mm_zero_tolerance": 7.079
+    },
+    "exports": {
+      "step_valid": true,
+      "solid_count": 514,
+      "step_mm": [
+        [
+          -1.6237011735142914e-15,
+          -3.885780586188048e-15,
+          -1.3878898030839082e-12
+        ],
+        [
+          300.0,
+          65.0000000000001,
+          304.0
+        ]
+      ],
+      "glb_mm": [
+        [
+          -8.881784618863365e-16,
+          -6.827871790041892e-15,
+          -7.77156120546332e-15
+        ],
+        [
+          300.00001192092896,
+          64.99999761581421,
+          303.99999022483826
+        ]
+      ],
+      "glb_groups": 90,
+      "mesh_only_vs_other_groups": 462,
+      "contacts_including_endpoints": [
+        [
+          "Flat_power_paths",
+          "ATX24"
+        ],
+        [
+          "Flat_power_paths",
+          "Type5_plug_bodies"
+        ]
+      ]
+    },
+    "boundary": "0.6 mm skins adjacent to a full SFX require support. Illustrative twisted/offset routing does not establish cable orientation or PCIe link training. Riser centre path approx. 155 mm. No external stand or plugs counted.",
+    "desk_cm2": 195
+  },
+  "direct_alternates": {
+    "[244, 197.85, 125]": 6.034425,
+    "[244, 197.85, 135.5]": 6.541317,
+    "[248, 202, 148]": 7.414208,
+    "[260, 202, 164]": 8.61328,
+    "[260, 202, 168]": 8.82336,
+    "[284, 202, 148]": 8.490464,
+    "[260, 202, 128]": 6.72256,
+    "[260, 202, 150]": 7.878
+  },
+  "screen_only_3_boxes": {
+    "flat": {
+      "dims": [
+        270,
+        282,
+        63.5
+      ],
+      "L": 4.83489,
+      "oriented_blocks": [
+        [
+          170,
+          170,
+          49
+        ],
+        [
+          244,
+          112,
+          41
+        ],
+        [
+          100,
+          125,
+          63.5
+        ]
+      ],
+      "axes": [
+        [
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        []
+      ]
+    },
+    "parallel": {
+      "dims": [
+        270,
+        170,
+        104.5
+      ],
+      "L": 4.79655,
+      "oriented_blocks": [
+        [
+          170,
+          170,
+          49
+        ],
+        [
+          244,
+          112,
+          41
+        ],
+        [
+          100,
+          125,
+          63.5
+        ]
+      ],
+      "axes": [
+        [
+          [
+            0,
+            2
+          ]
+        ],
+        [],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ]
+    },
+    "other": {
+      "dims": [
+        295,
+        175.5,
+        100
+      ],
+      "L": 5.17725,
+      "oriented_blocks": [
+        [
+          170,
+          170,
+          49
+        ],
+        [
+          244,
+          112,
+          41
+        ],
+        [
+          125,
+          63.5,
+          100
+        ]
+      ],
+      "axes": [
+        [
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    "scope": "Fixed board+cooler block 170 x 170 x 49. 36 orientations for GPU and PSU, each with 216 assignments for three pairwise separation relations. Class screening, no fasteners, cabling or connector/slot constraints."
+  },
+  "limits": [
+    "Component reservations are estimates. GPU and riser sockets intentionally left out of box tests where they receive a mating edge. Cables beyond local reservations, screw bosses, IO ports and removal paths require a physical test.",
+    "The fan disk model only estimates obstruction by listed blocks. It excludes the hub, frame edge, wires and actual ventilation performance. Large distances do not imply large airflow.",
+    "v01 uses its own approximate coordinates. Other fan positions and 92 mm diameter are for comparison only."
+  ],
+  "portrait": {
+    "derived": "D77 rotated by +90 degrees around Y. GPU and motherboard I/O face upward. A 24 mm slotted plinth supplies the bottom-facing PSU intake, subject to physical airflow and stability testing. CPU outlet faces up. GPU output face is about 12 mm below the top plane.",
+    "dims_mm": [
+      148,
+      202,
+      284
+    ],
+    "liters": 8.490464,
+    "desk_cm2": 298.96,
+    "stand_vs_cad_checks": 485,
+    "positive_volume_hits": [],
+    "exports": {
+      "step_valid": true,
+      "step_mm": [
+        [
+          -3.5083047578154947e-12,
+          -1.1880274541908875e-11,
+          -6.050715484207103e-15
+        ],
+        [
+          148.00000000000165,
+          202.00000000000003,
+          284.0
+        ]
+      ],
+      "solid_count": 615,
+      "glb_mm": [
+        [
+          -1.0269563110131596e-15,
+          -6.1062266023511365e-15,
+          -6.328271243672115e-15
+        ],
+        [
+          148.00000190734863,
+          202.00000703334808,
+          284.0000092983246
+        ]
+      ],
+      "glb_groups": 103
+    },
+    "orientation": "I/O upward, PSU intake downward into a 24 mm plinth. GPU output face about 12 mm under the top plane. Vendor warns against I/O downward.",
+    "manufacturer_reference": "https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_4070_SUPER_User_Guide_Rev1.pdf#page=10"
+  },
+  "measurements": {
+    "units": "mm, body and captive hardware incl. reference rear flange. No external plugs or separate anti-tip supports. Allow real access clearance. Ports, supports and wiring illustrative.",
+    "ITX_board": "MSI MPG B650I EDGE WIFI. 170 x 170. Locations from manual p. 24 projection, not surveyed.",
+    "SFX": "Reference only: 2024 SF750 ATX 3.1 housing. Unknown actual model. Plug position schematic.",
+    "CEM": "Reference 9-20, 9-13, 9-26. Slot estimate 7.74 inside board edge. Check 37.5 maximum outboard reach and actual 16-pin facing before fabrication.",
+    "FE": "244 x 112 x 41 guide. Shroud reservation 243.5 x 104 x 41 with inferred R11. The remaining lower portion is reserved for the edge fingers. The reference PCB face is not a published FE datum.",
+    "clearance_test": "2D swept-disk first intercept depth, no fan hub, no local wires or sheet beyond the isolated component boxes. Plane cuts do not represent flow or noise.",
+    "orientation": "NVIDIA guide p.10 warns against I/O brackets facing downward. All current candidate models use horizontal or upward I/O. The supplied original v01 used downward I/O.",
+    "direct_cable": "NVIDIA guide p.3 explicitly permits a >=300 W PCIe Gen5 16-pin native cable. The adapter-only warning on pp.4/8 is read in the context of the adapter option, corroborated by the FE product page Power Compatibility Option 2. Exact 20 mm cable/PSU/FE fit remains unverified."
+  }
+}

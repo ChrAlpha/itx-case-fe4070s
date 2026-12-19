@@ -1,0 +1,13 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.step binary
+*.glb binary
+*.png binary
+*.pdf binary
+*.zip binary
+viewer/index.html -diff
+tools/vendor/*.js -diff

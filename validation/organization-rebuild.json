@@ -1,0 +1,75 @@
+{
+  "archive_commit": "14eb49e2dac37471833e3db73391ddab15184cdb",
+  "models": {
+    "D77": {
+      "part_count": 98,
+      "regenerated_part_bounds_match_archive": true
+    },
+    "F59": {
+      "part_count": 90,
+      "regenerated_part_bounds_match_archive": true
+    },
+    "S56": {
+      "part_count": 77,
+      "regenerated_part_bounds_match_archive": true
+    },
+    "D77-vertical": {
+      "part_count": 103,
+      "regenerated_part_bounds_match_archive": true
+    }
+  },
+  "browser": [
+    {
+      "viewport": [
+        1440,
+        920
+      ],
+      "gl": true,
+      "groups": [
+        98,
+        90,
+        77,
+        103
+      ],
+      "exceptions": [],
+      "network_requests": [],
+      "static_views": 12,
+      "calculator_scenarios": 4,
+      "source_links": 16
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "gl": true,
+      "groups": [
+        98,
+        90,
+        77,
+        103
+      ],
+      "exceptions": [],
+      "network_requests": [],
+      "static_views": 12,
+      "calculator_scenarios": 4,
+      "source_links": 16
+    },
+    {
+      "viewport": [
+        1152,
+        800
+      ],
+      "gl": false,
+      "groups": [],
+      "exceptions": [],
+      "network_requests": [],
+      "static_views": 12,
+      "calculator_scenarios": 4,
+      "source_links": 16
+    }
+  ],
+  "generated_presentation_pages": 5,
+  "generated_actual_size_pages": 3,
+  "scope": "Complete digital reconstruction. Physical hardware and printer validation remain outstanding."
+}

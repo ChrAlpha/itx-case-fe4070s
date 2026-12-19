@@ -1,0 +1,24 @@
+{
+  "D77": {
+    "groups": 98,
+    "matches_delivered_bounds": true,
+    "individual_bounds_match": true
+  },
+  "F59": {
+    "groups": 90,
+    "matches_delivered_bounds": true,
+    "individual_bounds_match": true
+  },
+  "S56": {
+    "groups": 77,
+    "matches_delivered_bounds": true,
+    "individual_bounds_match": true,
+    "orientation": "horizontal GPU I/O"
+  },
+  "D77-vertical": {
+    "groups": 103,
+    "matches_delivered_bounds": true,
+    "individual_bounds_match": true,
+    "orientation": "upward GPU I/O"
+  }
+}

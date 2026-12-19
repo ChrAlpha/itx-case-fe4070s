@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>4070 SUPER FE · 三种 ITX 布局</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#17201f;--fog:#535f5f;--hair:#ccd1cf;--sea:#006b62;--paper:#f0f2ef;--hi:#a9f2d7;font-family:Inter,"Segoe UI","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+main{width:min(1520px,95%);margin:auto;padding-bottom:30px}button,input,a{font:inherit}a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}button{color:var(--ink);cursor:pointer;background:none;border:0;font-size:14px;padding:10px 14px;white-space:nowrap;line-height:1.4;border-radius:6px}
+button:hover{background:#0000000c}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #16a483;outline-offset:2px}button[aria-pressed=true]{color:#fff;background:#1d2b2a}
+b,strong{font-weight:650}p{margin:0}h1,h2,h3{margin:0;font-weight:660;letter-spacing:-.03em}header,.space,.tool,.tools,.tabbar,.swatch{display:flex;align-items:center}header,.space,.tools{justify-content:space-between}
+header{padding:20px 0 18px;border-bottom:1px solid var(--hair);flex-wrap:wrap;gap:8px}h1{font-size:23px;display:flex;gap:15px;align-items:center}h1 span{color:#75817f;font-weight:400}h1 svg{width:48px;color:var(--ink)}.meta,.kicker,small{font-size:12px;color:var(--fog);letter-spacing:.03em}.code,.kicker{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.08em}.kicker{color:var(--sea)}
+.tabs{gap:10px;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr)}.tabs button{display:flex;align-items:center;padding:15px 18px;border:1px solid var(--hair);font-size:16px;font-weight:650;border-radius:8px;text-align:left;gap:12px}.tabs button em{color:var(--sea);font-weight:500;font-style:normal;margin-left:auto}.tabs button[aria-pressed=true] em,.tabs button[aria-pressed=true] .code{color:var(--hi)}.tabs button .code{color:#677472}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(312px,27%);background:#fff;border:1px solid var(--hair);border-radius:13px;overflow:hidden}
+.viewport{background:#e3e7e5;min-width:0;display:flex;flex-direction:column}.image{display:flex;flex:1;position:relative;min-height:420px;aspect-ratio:1.64;width:100%;background:radial-gradient(ellipse at 45% 55%,#f3f5f4,#dfe4e2 80%);overflow:hidden}
+canvas,img{width:100%;height:100%;position:absolute;inset:0;display:block}canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}img{object-fit:contain;pointer-events:none;background:#b4b7ba}.image .help{position:absolute;left:16px;bottom:14px;display:inline-flex;gap:10px;align-items:center;pointer-events:none;background:#f8faf8e8;border:1px solid #ccd3d06e;color:#304240;padding:6px 10px;font-size:12px;border-radius:6px}
+.tools{background:#f9fbfa;flex-wrap:wrap;padding:9px 12px;gap:5px;border-top:1px solid var(--hair)}.tool{gap:3px;flex-wrap:wrap}.tool button{font-size:13px;padding:8px 11px}.slider{font-size:13px;padding:0 6px;display:flex;align-items:center;gap:9px}.slider input{max-width:96px}input[type=range]{accent-color:#176e62;cursor:pointer;vertical-align:middle}
+.side{padding:clamp(18px,1.8vw,30px);border-left:1px solid var(--hair);display:flex;flex-direction:column;justify-content:space-between;gap:17px}h2{font-size:26px;line-height:1.32;margin-top:7px}.vol{font-size:57px;line-height:1.1;letter-spacing:-.055em;font-weight:550;margin:18px 0 5px}.vol span{font-size:26px;letter-spacing:0;font-weight:400}.dims{font-size:18px;letter-spacing:.02em;font-weight:540}.delta{color:var(--sea);font-size:13px;margin-top:4px}.notes{border-top:1px solid var(--hair);padding-top:13px;display:grid;gap:13px}.notes p,.calc p{color:var(--fog);font-size:14px;line-height:1.7}.notes b{display:block;margin-bottom:3px}.dim{color:var(--fog)}.specs{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.specs b{text-align:right}.swatch{gap:4px}.swatch:before{content:"";display:inline-block;border-radius:2px;width:9px;height:9px;background:#12a99f}.swatch.gold:before{background:#e49226}
+.below{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}.box{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:19px 23px}h3{font-size:17px;margin-bottom:11px}.bars{display:grid;gap:9px}.barrow{display:grid;grid-template-columns:83px 1fr 70px;align-items:center;gap:12px;font-size:13px}.line{background:#e6ebe8;border-radius:2px;overflow:hidden}.bar{height:10px;background:#8b9a97}.barrow.on .bar{background:#00786c}.barrow.on b,.barrow.on span{color:var(--sea);font-weight:700}.barrow b{font-weight:500;text-align:right}.calc input{display:block;width:100%;margin:12px 0 3px}.calc strong{font-size:18px;white-space:nowrap;font-weight:650;color:var(--sea)}
+.calc .space{gap:6px;flex-wrap:wrap}.calc p{font-size:13px;margin-top:7px}.calc select{background:white;color:var(--ink);border:1px solid var(--hair);border-radius:5px;padding:5px 9px;font:inherit}details{border-top:1px solid var(--hair);margin-top:18px;padding:13px 0}summary{cursor:pointer;font-weight:600;padding:3px 0}.refs{font-size:13px;color:var(--fog);display:grid;gap:8px;margin-top:12px}.refs a{white-space:nowrap}footer{font-size:12px;color:var(--fog);margin-top:7px}button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+@media(min-width:1600px){.image{max-height:730px}}
+@media(max-width:1120px){.tabs button{font-size:15px;gap:8px;padding:14px}.side{gap:15px}h2{font-size:22px}.vol{font-size:48px}.image{min-height:420px}.tool button{padding:8px}.tools{justify-content:center}.below{grid-template-columns:1fr 1fr}.meta{font-size:11px}.specs{gap:6px}.box{padding:17px}}
+@media(max-width:840px){.stage{grid-template-columns:1fr}.side{border:none;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr}.notes{grid-column:1/-1;grid-template-columns:1fr 1fr}.specs{align-content:center}.image{aspect-ratio:1.3;min-height:310px}.tabs button{gap:7px;font-size:14px;padding:12px}.tabs .code{display:none}.below{grid-template-columns:1fr}.tools{justify-content:space-between}.meta{font-size:12px}}
+@media(max-width:570px){main{width:94%}header{padding:14px 0 10px}h1{font-size:18px;gap:8px}h1 svg{width:36px}.tabs{gap:5px;margin:11px 0}.tabs button{display:block;padding:9px 0;text-align:center;font-size:13px}.tabs button em{font-weight:400;font-size:12px;display:block;margin-top:2px}.tools{padding:7px;justify-content:center;gap:5px}.tool button{font-size:13px;padding:7px 10px}.image{aspect-ratio:1.1;min-height:280px}.side{padding:17px;display:flex;align-items:stretch;gap:13px}.notes{display:grid;grid-template-columns:1fr;gap:11px}.vol{font-size:41px;margin-top:8px}.dims{font-size:17px}.side .head{display:grid;grid-template-columns:1fr auto;align-items:end}.side .head .kicker{grid-column:1/-1}.head .delta,.head .dims{grid-column:1/-1}.head h2{font-size:21px}.barrow{grid-template-columns:76px 1fr 61px;gap:8px}.notes p{font-size:13px}.meta{font-size:clamp(10px,2.8vw,12px)}.image .help{bottom:9px;left:9px}.slider{font-size:12px}.slider input{width:80px}.calc select{font-size:13px;padding:5px}.calc strong{font-size:16px}.below{gap:10px;margin-top:10px}.box{padding:16px}.tabs button[aria-pressed=true] em{color:var(--hi)}}
+</style>
+<main>
+<header><h1><svg width="47" height="23" viewBox="0 0 47 23" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 H15 L32 21 H41 Q45 21 45 17 V6 Q45 2 41 2 H32 L15 21 H6 Q2 21 2 17 V6 Q2 2 6 2Z"/></g></svg>4070 SUPER FE <span> / </span> 机箱布局</h1><div class="meta">Ryzen 7 7700  ·  MSI MPG B650I EDGE WIFI  ·  SFX 100 mm</div></header>
+<nav class="tabs" aria-label="比较布局">
+<button data-id="D77" aria-pressed="true"><span class="code">01</span> 显卡直插 <em>7.77 L</em></button>
+<button data-id="F59" aria-pressed="false"><span class="code">02</span> 单层平铺 <em>5.93 L</em></button>
+<button data-id="S56" aria-pressed="false"><span class="code">03</span> 错位夹心 <em>5.59 L</em></button>
+</nav>
+<section class="stage">
+<div class="viewport">
+<div class="image" id="desk"><canvas id="model" aria-label="三维布局。拖动旋转，滚轮或双指缩放"></canvas><img id="photo" alt="机箱概念渲染"><div class="help" id="hint"></div></div>
+<div class="tools">
+<div class="tool" aria-label="视图">
+<button data-pic="0" aria-pressed="true">外观</button><button data-pic="1">内部</button><button data-pic="2">背面</button>
+<button id="rotate" class="webgl">3D 旋转</button><button id="standing">看竖放</button>
+</div>
+<div class="tool webgl">
+<button id="hide">去壳</button><button id="air">风道</button>
+<label class="slider">分解 <input id="explode" type="range" min="0" max="100" value="0" step="1" aria-label="分解距离"></label><button id="home">复位</button>
+</div></div>
+</div>
+<aside class="side" aria-live="polite">
+<div class="head">
+<div class="kicker" id="id"></div>
+<h2 id="title"></h2>
+<div class="vol" id="liters"></div>
+<div class="dims" id="dims"></div>
+<div class="delta" id="change"></div>
+</div>
+<div class="specs">
+<span class="dim">CPU 散热</span><b id="cpu"></b>
+<span class="dim">显卡连接</span><b id="link"></b>
+<span class="dim">显卡供电</span><b id="power"></b>
+</div>
+<div class="notes">
+<div><b id="why"></b><p id="text"></p></div>
+<div><b>样机优先复核</b><p id="risk"></p></div>
+</div>
+</aside></section>
+<section class="below">
+<div class="box"><h3>外包络体积对比</h3><div class="bars" id="bars"></div>
+<p style="margin-top:10px"><small>竖放含 24 mm 底座。外接插头、桌面通风净空与额外支架另计。</small></p></div>
+<div class="box calc">
+<h3>直插横放 · 换线后会多高</h3>
+<div class="space"><label for="h">接线后所需净高（含余量）</label><strong id="p"></strong></div>
+<input type="range" min="125" max="160" step=".5" value="135.5" id="h">
+<div class="space"><select id="type" aria-label="供电高度情景">
+<option value="135.5">直角线预算 +20 mm</option>
+<option value="151.5">普通线预算 +36 mm</option>
+<option value="154.5">SFF 通用净高参考</option>
+<option value="0" disabled>自定义实测值</option></select><strong id="metric"></strong></div>
+<p>按现有底面 260 × 202 mm 估算。从主板元件面量起，加 11.5 mm 底部堆叠和 1 mm 局部盖片，向上取整，结构高度暂按至少 140 mm。此处只换算尺寸，三维模型固定为 148 mm。</p>
+</div></section>
+<details><summary>口径、局限与尺寸来源</summary>
+<div class="refs">
+<p>三种布局均为概念排布。直插横放和竖放共用机身。图面为 CAD 光线追踪渲染，使用名义包络和近似的功能表面。STEP 为毫米，GLB 为米，坐标均为 Z 向上。叶片及部分线束只在网格中显示。色块表示净空或线束预算。三维分解用于看清相对位置。</p>
+<p>显卡按安装手册的 244 × 112 × 41 mm 预留，假定实卡外框约 104 mm 宽，圆角 R11，插好后从主板元件面到卡顶 115.5 mm。插槽中心离板边按约 7.7 mm，挡片折边按 11.43 mm 估算。直插机框横放，显卡长边朝左右，主板平放。显卡 I/O 在左，电源 AC 在后。竖放时 I/O 朝上，24 mm 底座留给底部 SFX 风扇进气，外包络约 8.49 L。NVIDIA 手册 p.10 要求 I/O 挡片避免向下。</p>
+<p>夹心改为横放，显卡输出朝右，主板 I/O 朝左，电源交流口向上。平铺的主板与显卡接口在左，电源 AC 朝上，薄机身竖放需检查稳定性。电源均借用 2024 SF750 的裸机尺寸，端子仅为示意。机框支撑、实际装配路径、配线、抗倾覆、PCIe 训练、温升与噪声仍待验证。直插 CPU 净高约 126.5 mm，可研究同体积 125 mm NH-U9S。查看器仍显示 110 mm NH-D9L。</p>
+<p>参考页面需联网打开。查看器本身离线运行。</p>
+<div id="sources"></div>
+</div>
+</details>
+<footer>尺寸研究　 /　 未做实机热测，模型不具备直接加工条件。　 ·　 Three.js r170</footer>
+</main>
+<script type="importmap">{"imports":{"three":"__CORE__","orbit":"__ORBIT__"}}</script>
+<script>
+const DATA=__CARDS__, pictures=__PICS__;
+const $=id=>document.getElementById(id);
+const ids=Object.keys(DATA), n=val=>val.toFixed(2);
+let current='D77',photo=0,viewer=null,enabled=false;
+function pressed(el,state){el.setAttribute('aria-pressed',String(state))}
+function hint(){ $('hint').innerHTML = !enabled?'离线效果图 · 未启用 WebGL 2':photo>=0?'拖动进入三维视图':viewer.air?'<span class="swatch">排风区</span><span class="swatch gold">供电区</span>':'拖动旋转 · 滚轮缩放' }
+function setPhoto(i){
+ if(i<0&&!viewer)return;
+ photo=i;
+ if(i>=0){
+  $('photo').src=pictures[current][i];
+  $('photo').alt=DATA[current].title+' · '+['外观','内部','背面'][i];
+  if(viewer)viewer.neutral();
+ }
+ $('photo').hidden=i<0;
+ document.querySelectorAll('[data-pic]').forEach(el=>pressed(el,+el.dataset.pic===i));
+ pressed($('rotate'),i<0);
+ if(viewer)viewer.allowZoom(i<0);if(i<0)viewer.paint();
+ hint();
+}
+const rows=[['直插 · 竖放',8.490464,'D77-vertical'],['直插 · 横放',7.77296,'D77'],['平铺',5.928,'F59'],['原 v01',5.778432,'ref'],['夹心',5.5854,'S56']];
+$('bars').innerHTML=rows.map(([name,v,id])=>'<div data-bar="'+id+'" class="barrow"><span>'+name+'</span><div class="line"><div class="bar" style="width:'+100*v/rows[0][1]+'%"></div></div><b>'+n(v)+' L</b></div>').join('');
+function choose(id){
+ current=id;
+ const c=DATA[id];
+ $('standing').hidden=!id.startsWith('D77');
+ $('standing').textContent=id==='D77-vertical'?'看横放':'看竖放';
+ document.querySelector('[data-id="D77"] em').textContent=id==='D77-vertical'?'8.49 L':'7.77 L';
+ if(viewer)viewer.use();
+ document.querySelectorAll('[data-id]').forEach(el=>pressed(el,el.dataset.id===(id==='D77-vertical'?'D77':id)));
+ document.querySelectorAll('[data-bar]').forEach(el=>el.classList.toggle('on',el.dataset.bar===id));
+ for(const k of ['id','title','cpu','link','power','why','text','risk'])$(k).textContent=c[k];
+ $('dims').textContent=c.dims.join(' × ')+' mm';
+ const v=c.dims.reduce((a,b)=>a*b)/1e6;
+ $('liters').innerHTML=n(v)+' <span>L</span>';
+ $('change').textContent='比原 v01 '+(v>5.778432?'增加 ':'减少 ')+(Math.abs(v-5.778432)>1?Math.abs(v-5.778432).toFixed(2)+' L':Math.round(Math.abs(v-5.778432)*1000)+' mL');
+ setPhoto(0)
+}
+$('standing').onclick=()=>choose(current==='D77'?'D77-vertical':'D77');
+document.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>choose(el.dataset.id));
+document.querySelectorAll('[data-pic]').forEach(el=>el.onclick=()=>setPhoto(+el.dataset.pic));
+function changeH(){
+ const p=+$('h').value,h=Math.max(140,Math.ceil(p+12.5));
+ $('p').textContent=p.toFixed(1)+' mm';
+ $('type').value=[135.5,151.5,154.5].includes(p)?String(p):'0';
+ $('metric').textContent=h+' mm  /  '+n(260*202*h/1e6)+' L'
+}
+$('h').oninput=changeH;$('type').onchange=()=>{$('h').value=$('type').value;changeH()};
+choose('D77');changeH();
+document.querySelectorAll('.webgl').forEach(el=>el.hidden=true)
+</script>
+<script type="module">
+try{
+ const canvas=$('model');
+ if(!canvas.getContext('webgl2',{antialias:true,alpha:true}))throw Error('no WebGL 2');
+ const [T,{OrbitControls}]=await Promise.all([import('three'),import('orbit')]);
+ const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));
+ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.28;
+ const scene=new T.Scene(),V=(...v)=>new T.Vector3(...v);
+ const camera=new T.OrthographicCamera(-250,250,250,-250,.1,4000);camera.up.set(0,0,1);camera.position.set(650,-870,530);
+ const ctl=new OrbitControls(camera,canvas);ctl.enableDamping=false;ctl.minZoom=.35;ctl.maxZoom=7;
+ scene.add(new T.HemisphereLight(0xf4fcff,0xa0acab,1.9));
+ for(const [loc,str] of [[[260,-500,410],1.24],[[-499,-310,170],.98],[[320,580,490],1.5]]){
+  const l=new T.DirectionalLight(0xffffff,str); l.position.set(...loc); scene.add(l)
+ }
+ const bg=new Uint8Array(256*128*4);
+ for(let j=0;j<128;j++)for(let i=0;i<256;i++){
+  const c=j>74?170:72,strong=(i%80<15&&j>30&&j<112)||(j>103&&j<117);
+  bg.set(strong?[249,255,255,255]:[c,c+3,c+6,255],(j*256+i)*4)
+ }
+ const e=new T.DataTexture(bg,256,128);e.mapping=T.EquirectangularReflectionMapping;e.needsUpdate=true;e.colorSpace=T.SRGBColorSpace;scene.environment=e;
+ const BIN=__MESHES__;
+ function load(code){
+  const bin=Uint8Array.from(atob(BIN[code]),ch=>ch.charCodeAt(0));
+  const len=new DataView(bin.buffer).getUint32(12,true);const json=JSON.parse(new TextDecoder().decode(bin.slice(20,20+len)));
+  function read(i,Type,num){
+     const a=json.accessors[i],b=json.bufferViews[a.bufferView];
+     return new Type(bin.buffer,28+len+(a.byteOffset||0)+(b.byteOffset||0),a.count*num)
+  }
+  const root=new T.Group();
+  for(const node of json.nodes){
+    if(node.mesh===undefined)continue;
+    const q=json.meshes[node.mesh].primitives[0];
+    const attr=json.materials[q.material].pbrMetallicRoughness;
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.BufferAttribute(read(q.attributes.POSITION,Float32Array,3),3));
+    geo.setIndex(new T.BufferAttribute(read(q.indices,Uint32Array,1),1));geo.scale(1000,1000,1000);geo.computeVertexNormals();
+    const mat=new T.MeshStandardMaterial({color:new T.Color().setRGB(...attr.baseColorFactor.slice(0,3)).convertSRGBToLinear(),metalness:attr.metallicFactor,roughness:Math.max(attr.roughnessFactor,.45),side:T.DoubleSide});
+    const m=new T.Mesh(geo,mat);m.name=node.name;m.userData.team=node.extras.group;root.add(m);
+  }
+  return root
+ }
+ const models={},zones=new T.Group(); scene.add(zones);
+ let root,hidden=false,air=false,ex=0;
+ const shifts={
+ 'D77-vertical':{gpu:[0,-90,0],board:[24,0,0],cpu:[95,30,16],psu:[30,0,-65],wire:[64,0,-40],lid:[170,0,0],case:[0,0,0],stand:[0,0,-34]},
+ D77:{gpu:[0,-90,0],board:[0,0,24],cpu:[-16,30,95],psu:[65,0,30],wire:[40,0,64],lid:[0,0,170],case:[0,0,0]},
+ F59:{gpu:[0,-58,-28],board:[-20,-32,34],cpu:[-20,-120,34],psu:[52,-42,28],wire:[50,-64,0],lid:[0,-180,0],case:[0,45,0],riser:[0,0,-26]},
+ S56:{gpu:[0,-70,-22],board:[-24,53,0],cpu:[-24,116,0],psu:[10,70,0],wire:[0,-32,-48],lid:[0,-144,0],riser:[0,0,55],case:[0,0,0]}};
+ function paint(){renderer.render(scene,camera)}
+ function overlay(geo,position,color){
+   const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,opacity:.27,depthWrite:false}));
+   mesh.position.set(...position);zones.add(mesh);
+   const border=new T.LineSegments(new T.EdgesGeometry(geo,23),new T.LineBasicMaterial({color}));border.position.copy(mesh.position);zones.add(border)
+ }
+ function setZones(){
+   for(const m of [...zones.children]){m.geometry.dispose();m.material.dispose();zones.remove(m)}
+   const def=DATA[current], [x,y,z,d]=def.disk;
+   overlay(new T.CylinderGeometry(46,46,d,54),[x,y+d/2,z],0x10ad98);
+   for(const [a,b] of def.space){overlay(new T.BoxGeometry(...a.map((v,i)=>b[i]-v)),a.map((v,i)=>(v+b[i])/2),0xf69625)}
+ }
+ const front=new T.Vector3(.58,-1,.48);
+ function fit(rot=false){
+  const r=canvas.parentElement.getBoundingClientRect(),ratio=r.width/r.height;
+  renderer.setSize(r.width,r.height,false);
+  const dir=rot===true?(current==='D77-vertical'?V(.65,-1,.36):front):(rot||camera.position.clone().sub(ctl.target));
+  camera.position.copy(dir).normalize().multiplyScalar(1100);camera.lookAt(0,0,0);
+  const rotInv=camera.quaternion.clone().invert(), bb=new T.Box3();
+  for(const m of root.children){
+    if(!m.visible)continue;
+    const geo=m.geometry;
+    if(!geo.boundingBox)geo.computeBoundingBox();
+    const {min:a,max:b}=geo.boundingBox;
+    for(const x of [a.x,b.x])for(const y of [a.y,b.y])for(const z of [a.z,b.z])
+      bb.expandByPoint(V(x,y,z).add(m.position).applyQuaternion(rotInv));
+  }
+  const span=bb.getSize(new T.Vector3());
+  const w=Math.max(span.x,span.y*ratio)*1.19;
+  ctl.target.copy(bb.getCenter(new T.Vector3()).applyQuaternion(camera.quaternion));
+  camera.position.add(ctl.target);camera.zoom=1;
+  camera.left=-w/2;camera.right=w/2;camera.top=w/(2*ratio);camera.bottom=-camera.top;
+  camera.updateProjectionMatrix();ctl.update();paint()
+ }
+ function refresh(rot=false){
+   for(const m of root.children){
+     const team=m.userData.team,shift=shifts[current][team]||shifts[current].case;
+     m.visible=!(hidden&&['case','lid','airtrim','stand'].includes(team));
+     m.position.set(...shift.map(v=>v*ex))
+   }
+   zones.visible=air;pressed($('hide'),hidden);pressed($('air'),air);
+   $('explode').value=ex*100;fit(rot);hint();
+ }
+ function neutral(){ex=0;air=false;hidden=false;refresh(true)}
+ function use(){
+   if(root)scene.remove(root);
+   root=models[current]??=load(current);scene.add(root);setZones();neutral();
+   canvas.dataset.groups=root.children.length;canvas.dataset.id=current
+ }
+ ctl.addEventListener('change',paint);
+ ctl.enableZoom=false;viewer={use,neutral,paint,allowZoom(yes){ctl.enableZoom=yes},get air(){return air}};
+ $('rotate').onclick=()=>setPhoto(-1);
+ $('hide').onclick=()=>{setPhoto(-1);hidden=!hidden;if(!hidden)air=false;refresh()};
+ $('air').onclick=()=>{setPhoto(-1);air=!air;hidden=true;ex=0;refresh(air?{'D77-vertical':V(.8,.24,-.6),D77:V(1,.24,.67),F59:V(-.3,1,.22),S56:V(.35,1,.67)}[current]:true)};
+ $('explode').oninput=e=>{setPhoto(-1);const start=ex===0;air=false;hidden=false;ex=+e.target.value/100;refresh(start?{'D77-vertical':V(.8,-1,.4),D77:V(.68,-1,.56),F59:V(1,-.68,.36),S56:V(.7,-1,.45)}[current]:false)};
+ $('home').onclick=()=>{neutral();setPhoto(-1)};
+ canvas.addEventListener('pointerdown',()=>{if(photo!==-1)setPhoto(-1)},true);
+
+ new ResizeObserver(()=>{if(root)fit()}).observe($('desk'));
+ use();enabled=true;document.querySelectorAll('.webgl').forEach(el=>el.hidden=false);hint();
+}catch(err){
+ console.warn('Static views',err);enabled=false;viewer=null;setPhoto(0);document.querySelectorAll('.webgl').forEach(el=>el.hidden=true)
+}
+</script>
+<!-- __LICENSE__ -->
+</html>
