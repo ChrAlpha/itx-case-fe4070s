@@ -7,7 +7,7 @@ data=json.loads((base/'dimensions.json').read_text())
 def b64(b):return base64.b64encode(b).decode('ascii')
 def enc(p):return b64(Path(p).read_bytes())
 def module(p):return 'data:text/javascript;base64,'+enc(p)
-names=['D77','F59','S56']
+layouts={'D77':'direct','F59':'flat','S56':'sandwich','D77-vertical':'portrait','U78':'flex'}
 shots={
 'D77':['hero-1800','reveal-1600','back-1300'],
 'F59':['flat-1650','flat_open-1520','flat_back-1300'],
@@ -25,6 +25,8 @@ links=[
 ('MSI 主板 · p.24–25','https://download.msi.com/archive/mnu_exe/mb/MPGB650IEDGEWIFI.pdf#page=26'),
 ('SF750 2024','https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/'),
 ('Type-5 直角线示例','https://www.moddiy.com/products/6132/Angled-12VHPWR-600W-PCIe-5.0-Dual-8-Pin-to-16-Pin-Power-Cable-for-Corsair-SHIFT.html'),
+('AP-MFATX80P868 外壳','https://www.athenapower.com/product/power-supply/flex-atx/ap-mfatx80p868'),
+('20 mm 原生直角线包络示例','https://www.moddiy.com/products/6178/Angled-ATX-3.0-12VHPWR-600W-PCIe-5.0-16-to-16-Pin-Native-Power-Cable.html'),
 ('NH-D9L 规格','https://www.noctua.at/en/products/nh-d9l-chromax-black/specifications'),
 ('125 mm NH-U9S 规格','https://www.noctua.at/en/products/nh-u9s-chromax-black/specifications'),
 ('Noctua 主板适配表','https://www.noctua.at/en/compatibility/by-components/motherboards/msi-mpg-b650i-edge-wifi'),
@@ -35,9 +37,11 @@ links=[
 ('Xikii FF04 原版','https://xikii.com/products/xikii-industry-ff04')]
 shots['D77-vertical']=['tower-1420','tower_inside-1170','vertical_back-1100']
 cards['D77-vertical']=dict(id='01 B　/　DIRECT · UPRIGHT',title='直插竖放，顶部出线',cpu='NH-D9L · 110 mm',link='PCIe 4.0 ×16 直连',power='一体直角线 · 预留 20 mm',why='换个朝向，占桌面积减少约 43%',text='将 I/O 转到顶部，按 NVIDIA 手册避开向下安装。260 mm 机身下增加 24 mm 底座，给底部 SFX 风扇留进气。底面约 299 cm²，横放约 525 cm²。',risk='显卡接口在顶面下约 12 mm，需核实插头能否自由插拔。电源在下，交流线从背面直出。底部风扇的进气阻力、热回流和抗倾覆仍需实测。',disk=[75,41,82,34],space=[[[127,24,122],[147,55,148]],[[10.5,75,29],[135.5,99,92.5]]])
+shots['U78']=['flex-1420','flex_inside-1300','flex_back-1100']
+cards['U78']=dict(id='04　/　DIRECT · 1U FLEX',title='1U 直插，顶部出线',cpu='NH-D9L · 110 mm',link='PCIe 4.0 ×16 直连',power='一体直角线 · 预留 20 mm',why='1U 电源立在显卡与塔散之间',text='电源按 800 W 的 AP-MFATX80P868 外壳占位，150 × 81.5 × 40.5 mm，长边竖立、向上排风，省去 24 mm 进气底座。比 SFX 竖放矮 25 mm，底面约 303 cm²，与其接近。SFX 竖放换成同款折边正面后约 8.71 L。',risk='20 mm 直角线与这款电源的适配尚未确认，普通线按 36 mm 预留约 8.69 L。电源到侧板内面 6.5 mm，薄线须能自然通过，不能靠侧板压紧。穿透扇中心线到后板约 159 mm，周边可能被内存和电源线遮挡一部分。实测插合、温度与 1U 风扇噪声。',disk=[75,43.5,57,159.3],space=[[[127,26.5,97],[147,52,123]],[[141.5,52,97],[147,99.5,123]],[[84.75,53,82],[114.75,79,106]]])
 def make():
     pics={}; meshes={}
-    for code,key in zip([*names,'D77-vertical'],['direct','flat','sandwich','portrait']):
+    for code,key in layouts.items():
         cards[code]['dims']=data[key]['dims_mm'];pics[code]=[]
         for f in shots[code]:
             dest=Path('work/'+f+'.jpg')

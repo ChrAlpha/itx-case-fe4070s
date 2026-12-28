@@ -23,6 +23,9 @@ def shot(name,W,spp):
     if name=='vertical':cam,target,fov,H=([.575,-.636,.438],[.073,.094,.134],24.5,round(W*1.08))
     if name=='vertical_back':cam,target,fov,H=([-.46,.84,.46],[.073,.094,.134],26.6,round(W*1.08))
     if name in ('tower','tower_inside'):cam,target,fov,H=([.61,-.734,.395],[.073,.095,.134],25.2,round(W*1.07))
+    if name=='flex':cam,target,fov,H=([.535,-.736,.361],[.074,.094,.124],22.9,round(W*1.07))
+    if name=='flex_inside':cam,target,fov,H=([.822,-.342,.432],[.074,.098,.128],24.1,round(W*1.07))
+    if name=='flex_back':cam,target,fov,H=([-.451,.804,.505],[.074,.1,.124],25.8,round(W*1.07))
     params={'type':'scene','integrator':{'type':'path','max_depth':6,'hide_emitters':True},
     'sensor':{'type':'perspective','to_world':T.look_at(origin=cam,target=target,up=[0,0,1]),'fov':fov,
               'sampler':{'type':'independent','sample_count':spp},
@@ -35,11 +38,12 @@ def shot(name,W,spp):
         ((-.14,.34,.35),(.13,.07,.08),(.295,.075,1),[5.,5.,5.]),
         ((.26,.31,.13),(.16,.09,.09),(.2,.07,1),[1.85,1.86,1.9])]
     for i,(p,t,dim,power) in enumerate(lights):
-        if name in ('tower','tower_inside','vertical','vertical_back') and i==2:power=[1.85,1.86,1.92]
+        if name in ('tower','tower_inside','vertical','vertical_back','flex','flex_inside','flex_back') and i==2:power=[1.85,1.86,1.92]
         params['light'+str(i)]={'type':'rectangle','to_world':T.look_at(origin=p,target=t,up=(0,0,1))@T.scale(dim),'emitter':{'type':'area','radiance':{'type':'rgb','value':power}}}
     for i,p in enumerate(parts):
         delta=(0,0,0)
-        if name in ('flat_open','reveal','slim_open','tower_inside') and p['group'] in ('case','airtrim','lid'):continue
+        if name in ('flat_open','reveal','slim_open','tower_inside','flex_inside') and p['group'] in ('case','airtrim','lid'):continue
+        if name=='flex_inside' and p['group']=='stand':continue
         if name=='exploded':
             delta={'gpu':[0,-.109,.018],'cpu':[0,.018,.082],'psu':[.085,.009,.018],'board':[0,0,.018],'lid':[0,0,.173],'wire':[.028,0,.05]}.get(p['group'],[0,0,0])
             if p['group']=='airtrim':continue

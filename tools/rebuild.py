@@ -1,4 +1,4 @@
-"""Regenerate the frozen layout study in build/, leaving the archive untouched."""
+"""Regenerate the layout study in build/, leaving the archive untouched."""
 from pathlib import Path
 import json
 import shutil
@@ -28,6 +28,11 @@ STAGES = [
         ("tower", 1420, 176),
         ("tower_inside", 1170, 148),
         ("vertical_back", 1100, 144),
+    ]),
+    ("flex.py", "U", [
+        ("flex", 1420, 176),
+        ("flex_inside", 1300, 148),
+        ("flex_back", 1100, 144),
     ]),
 ]
 
@@ -70,7 +75,7 @@ def main():
     run("gauge.py")
     run("browser.py")
     (BUILD / "work/rebuild.json").write_text(json.dumps({
-        "generated_models": ["D77", "F59", "S56", "D77-vertical"],
+        "generated_models": ["D77", "F59", "S56", "D77-vertical", "U78"],
         "snapshot_dimensions": "models/dimensions.json",
         "viewer": "build/export/FE4070S.html",
         "browser_results": "build/work/browser.json",

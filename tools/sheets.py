@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 from pathlib import Path
 import pymupdf as pdf
 INK='#1e2929'; SOFT='#586667'; SEA='#007668'; CAD='#68797c'; COP='#edc689'; MINT='#a6e2d0';WHITE='#fff'; MB='#d8e1dd';GPU='#2c363b';PS='#8499a6';LT='#f4f6f3'
+overview={'D77':'direct','F59':'flat','S56':'sandwich'}
 def R(x,y,w,h,c,r=0,k='',opacity=1):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}" rx="{r}" {k} opacity="{opacity}"/>'
 def T(x,y,msg,size=14,fill=INK,weight=540,align='middle',k=''):
@@ -120,6 +121,49 @@ def slim():
     s+=path([(50,80),(15,64),(-28,64)],SEA,1.1)+T(-26,58,'15.9',12,SEA,650,'start')
     s+=dim(0,193,107,'107',False,9)+dim(122,174,174,'174',True,9)
     return svg(220,220,'<g transform="translate(53,10)">'+s+'</g>')
+def front_pair():
+    # Two upright fronts on one baseline, one user unit per millimetre.
+    w,d,h=data['portrait']['dims_mm'];u,v,k=data['flex']['dims_mm'];base=292
+    s=f'<g transform="translate(28 {base-h})">'+R(4,260,w-8,h-260,CAD,2)+T(w/2,h-6,'底座 24',17,WHITE,600)+f'<g transform="translate({w} 0) rotate(90)">'+elevations('D77')+'</g></g>'
+    s+=f'<g transform="translate(222 {base-k})">'+R(.5,.5,u-1,k-1,'#566365',5)+f'<g transform="translate(127 12.5) rotate(90)">{fe()}</g>'
+    s+=R(23.75,13.25,102.5,242,'none',10.25,'stroke="#566365" stroke-width="1.5"')+'</g>'
+    s+=L(12,base,378,base,CAD,1.2)+dim(20,base,h,f'{h:g}',True,18)+dim(214,base,k,f'{k:g}',True,18)
+    for x,name,key,col in [(28+w/2,'D77 竖放','portrait',INK),(222+u/2,'U78','flex',SEA)]:
+        s+=T(x,base+28,name,21,INK,600)+T(x,base+60,f'{data[key]["liters"]:.2f} L',30,col,600)
+    return svg(382,360,s)
+def flex_section():
+    # Boxes use the U78 model coordinates, X to the right, Y to the rear and Z up.
+    w,d,h=data['flex']['dims_mm']
+    def B(a,b,m,n,c,r=0,k='',o=1):return R(a,round(h-n,2),round(m-a,2),round(n-b,2),c,r,k,o)
+    def up(x,z,l,c):return arr((x,h-z),(x,h-z-l),c,1.4,4.5)
+    ghost='stroke="#1e2929" stroke-width=".9" stroke-dasharray="4 3"'
+    side=boxOutline(d,h,4)+B(32.26,74.5,202.26,244.5,MB,2)+B(44.3,209,187.5,246,'#b9c9c6',2)
+    side+=B(95.5,112.5,190.5,207.5,MINT,3)+T(143,h-162,'NH-D9L',11,INK,650)+T(143,h-149,'110 mm',9)+up(143,178,20,SEA)
+    side+=T(141,h-224,'主板 I/O ↑',9,SOFT,600)
+    side+=B(43.5,11,202.8,103,MINT,0,'',.62)+B(56.5,92,198.5,108.5,'#899a97',1)+T(150,h-97.5,'DDR5',8.5,WHITE,600)
+    side+=B(125.5,75,177.5,90,COP,1)+T(151.5,h-79.5,'24-pin',8.5)
+    side+=B(2.5,3,43.5,246.5,GPU,4)+B(5.5,246.5,44.24,257.6,'#808c8c',1)
+    side+=T(26,h-184,'4070 SUPER FE',11,WHITE,620,'middle',f'transform="rotate(-90,26,{h-184})"')+T(23,h-54,'穿透扇',9,WHITE,600)
+    side+=arr((46,h-57),(200,h-57),SEA,1.6,5)+T(123,h-41,'中心至后面板 159.3',10.5,SEA,650)
+    side+=B(53,106,93.5,256,PS,2)+T(77,h-184,'1U Flex ATX',12,WHITE,620,'middle',f'transform="rotate(-90,77,{h-184})"')+up(73.25,234,16,WHITE)
+    side+=B(53,82,79,106,COP,1)+T(66,h-86,'DC',9)
+    side+=B(52,97,99.5,123,COP,1,ghost,.72)+B(26.5,97,52,123,COP,1)+T(39.25,h-107,'16-pin',7.8)+T(76,h-107,'线束预留',8.5)
+    side+=dim(-7,h,h,f'{h:g}',True,10)+dim(0,h+31,d,f'{d:g}',False,10)
+    for a,b,t in [(0,43.5,'43.5'),(43.5,53,'9.5'),(53,93.5,'40.5'),(93.5,204,'110.5')]:side+=dim(a,h+15,b-a,t,False,8.5)
+    front=boxOutline(w,h,4)+B(6,115,9.9,205,'#808c8c')+B(9.9,74.5,11.5,244.5,INK)+B(11.5,209,55,246,'#b9c9c6',2)+T(39,h-224,'I/O ↑',9,SOFT,600)
+    front+=B(19.5,112.5,129.5,207.5,MINT,3)+T(41.2,h-157,'NH-D9L',8.3,INK,650)
+    front+=circ(75,h-57,46,MINT,'#499e88',1)+T(75,h-55,'Ø 92',12,SEA,650)+T(75,h-41,'穿透扇投影',9,SEA,600)
+    front+=B(11.5,92,57.5,108.5,'#899a97',1)+T(40,h-97.5,'DDR5',8.5,WHITE,600)+B(11.5,75,50,90,COP,1)+T(36.8,h-79.5,'24-pin',8)
+    front+=B(59,106,140.5,256,PS,2)+T(93,h-190,'1U Flex ATX',10.8,WHITE,620)+T(93,h-176,'81.5 × 150',9.5,WHITE)+up(93,221,22,WHITE)+T(93,h-210,'AC　排风',8.5,WHITE)
+    front+=B(84.75,82,114.75,106,COP,1)+T(99.75,h-91,'DC 24',9)
+    front+=B(127,97,147,123,COP,1)+T(137,h-107,'20',10.5,INK,600)
+    front+=B(23,3,127,246.5,'none',9,ghost)
+    for a,b,t in [(59,140.5,'81.5'),(140.5,147,'6.5')]:front+=dim(a,-5,b-a,t,False,8.5)
+    for a,b,t in [(0,11.5,'11.5'),(11.5,127,'115.5'),(127,147,'20')]:front+=dim(a,h+15,b-a,t,False,8.5)
+    front+=dim(147,h+15,1.5,'',False)+T(150,h+11,'1.5',8.5,SOFT,600,'start')+dim(0,h+31,w,f'{w:g}',False,10)
+    for a,b,t in [(0,106,'106'),(106,256,'150')]:front+=dim(w+15,h-a,b-a,t,True,8.5)
+    s=f'<g transform="translate(24 17)">{T(0,-6,"侧向投影",9.5,INK,600,"start")}{side}</g><g transform="translate(262 17)">{T(0,-6,"正向投影",9.5,INK,600,"start")}{front}</g>'
+    return svg(430,h+52,s)
 styles="""
 *{box-sizing:border-box}
 :root{--ink:#1e2929;--sea:#007668;--paper:#f5f6f3;--pale:#d6dedc;--text:#485a59;--muted:#61716e}
@@ -164,9 +208,12 @@ footer{position:absolute;bottom:26px;left:58px;right:58px;border-top:1px solid #
 .plans .frame p{font-size:19px}
 .plans .frame p+p{margin-top:11px}
 .plans .frame p b{color:var(--sea);font-weight:600}
+.flex{display:grid;grid-template-columns:1fr 590px;gap:24px}.flex .frame>svg{display:block;width:100%;height:508px;margin:8px 0 6px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.shots .pic{height:282px}.shots p{font-size:17px;margin-top:7px}
+.shots .pair{background:white;border:1px solid var(--pale);padding:10px 8px 6px}.shots .pair svg{display:block;width:100%;height:100%}
 .risk{border-top:1.3px solid #abbab8;margin-top:15px;padding-top:16px;font-size:18px;display:flex;align-items:center;gap:23px;color:var(--text)}
 .risk b{font-size:21px;color:var(--ink);white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-size:19px}th{text-align:left;padding:12px 20px;background:#263534;color:white;font-weight:550}td{padding:13px 20px;border-bottom:1px solid #ccd4d2}
+table{width:100%;border-collapse:collapse;font-size:19px}th{text-align:left;padding:10px 20px;background:#263534;color:white;font-weight:550}td{padding:9px 20px;border-bottom:1px solid #ccd4d2}
 td:first-child{color:var(--sea);font-weight:600}tr:nth-child(odd) td{background:#ebefed}th:last-child,td:last-child{text-align:right}
 .read{font-size:18px;color:var(--text);margin:13px 0 22px}
 .lab p{font-size:18px;margin-top:12px}.lab h2{font-size:22px}
@@ -175,11 +222,11 @@ a{color:var(--sea);text-underline-offset:3px;text-decoration-color:#72a69d;white
 """
 def head(n,k,t,detail):
     return f'<section><header><div><p class="eyebrow">4070 SUPER FE　 /　{k}</p><h1>{t}</h1></div><div class="sig">{detail}</div></header>'
-def foot(n,txt):return f'<footer><div>{txt}</div><span class="id">FE　 /　 {n:02d}　OF　05</span></footer></section>'
+def foot(n,txt):return f'<footer><div>{txt}</div><span class="id">FE　 /　 {n:02d}　OF　06</span></footer></section>'
 def blocks(data):
     return '<div class="callouts">'+''.join(f'<div><h3>{h}</h3><strong>{r}</strong><p>{p}</p></div>' for h,r,p in data)+'</div>'
 def sheet_one():
-    page=head(1,'LAYOUT STUDY','一张公版卡，三种紧凑布局','Ryzen 7 7700　 /　 MSI MPG B650I EDGE WIFI<br>完整 SFX　 /　 2024 SF750 外形参考')
+    page=head(1,'LAYOUT STUDY','一张公版卡，三种 SFX 布局','Ryzen 7 7700　 /　 MSI MPG B650I EDGE WIFI<br>SFX 以 2024 SF750 为参考　 /　 1U 直插见第 5 页')
     page+='<div class="three">'
     for code,shot,name,v,d,desc in [
         ('D77','hero','01　显卡直插','7.77','260 × 202 × 148 mm','立放 SFX，CPU 预留 110 mm 双塔。<br>显卡直接入槽，体积比原方案增加约 2.0 L。'),
@@ -188,7 +235,7 @@ def sheet_one():
         src=Path('work/tile-'+shot+'-1024.png').resolve().as_uri()
         page+=f'<div class="mini"><img class="pic" src="{src}"><div class="row"><h2>{name}</h2><span class="vol">{v} <i>L</i></span></div><p class="mm">{d}</p><p>{desc}</p></div>'
     page+='</div><div class="overview row"><h3>相同比例的正面轮廓</h3><span class="tag">上方效果图分别取景　 /　 下方正投影采用相同比例　 /　 单位 mm</span></div>'
-    page+='<div class="outs">'+''.join(sash(t) for t in names)+'</div>'+foot(1,'体积按外接长方体计算，含原装挡片与内部供电空间。外部插头、额外支架不计。原 v01 为 176 × 108 × 304 mm，约 5.78 L。')
+    page+='<div class="outs">'+''.join(sash(t) for t in overview)+'</div>'+foot(1,'体积按外接长方体计算，含原装挡片与内部供电空间。外部插头、额外支架不计。原 v01 为 176 × 108 × 304 mm，约 5.78 L。')
     return page
 def sheet_two():
     p=head(2,'DIRECT　 /　 D77','直插的高度取决于显卡供电','260 × 202 × 148 mm　 /　 7.77 L<br>主板平放　 /　 显卡向左出线　 /　 电源向后出线')
@@ -221,20 +268,34 @@ def portrait():
         ('通风与稳定性','148 × 202 mm','穿透扇预期朝侧面排风，CPU 排风朝上。显卡接口位于顶面下约 12 mm。需核实插拔空间、底部风扇进气、热回流和抗倾覆。')])
     p+=foot(4,'竖放共用直插机身与供电预算，I/O 朝上。NVIDIA 安装手册 p.10 要求挡片避免朝下，旧版向下出线的摆法已调整。')
     return p
+def flex():
+    p=head(5,'DIRECT　 /　 FLEX ATX','换用 1U 电源，竖放直插能压到多小','148.5 × 204 × 259 mm　 /　 含脚垫 7.85 L<br>显卡直插　 /　 显卡、主板与交流接口向上')
+    p+='<div class="flex"><div class="frame"><div class="row"><h2>U78 · 电源立在显卡与 CPU 塔散之间</h2><span class="id">YZ　 /　 XZ</span></div>'+flex_section()
+    p+='<p>穿透扇中心正对后面板，但内存、24 针和 DC 出线会局部挡住 Ø92 投影盘。电源右侧只留 6.5 mm 走薄线。线长、接头插满后的净空和电源进气温度都要实测。</p></div><div class="shots">'
+    for f,label in [('flex-1420','正面　/　FE 外露，每边搭接 1.5 mm'),('flex_inside-1300','内部　/　电源夹在卡与塔散之间'),('flex_back-1100','背面　/　穿透风朝后，顶部出线')]:
+        src=Path('work/'+f+'.png').resolve().as_uri()
+        p+=f'<div><img class="pic" src="{src}"><p>{label}</p></div>'
+    p+='<div><div class="pic pair">'+front_pair()+'</div><p>对比　/　同比例正面，单位 mm</p></div></div></div>'
+    p+=blocks([
+        ('相对 D77 竖放','8.49 → 7.85 L　/　−7.6%','主要省去 24 mm 进气底座。沿用同款外露前框的 SFX 钣金方案为 8.71 L。U78 下边框收至 3.7 mm。'),
+        ('同一基准的算术参考','7.50 L','147 × 199.76 × 255.43 mm，沿用直插基准和 20 mm 供电。未含机框，电源走线未证实，并非绝对极限。'),
+        ('36 mm 常规走线','164.5 mm　/　8.69 L','仅为算术推算，每宽 1 mm 约多 52.8 mL。20 mm 须用专用直角线，本电源尚无经确认可用的线材。')])
+    p+=foot(5,'名义包络投影，虚线为被遮挡或叠加的轮廓。电源外形参考 <a href="https://www.athenapower.com/product/power-supply/flex-atx/ap-mfatx80p868">Athena Power AP-MFATX80P868 800 W</a>，不构成电源或线材的选购建议。')
+    return p
 def sheet_four():
-    p=head(5,'MEASUREMENT　 /　 FIT CHECK','打样前，先锁定这几组实测值','四组 STEP 与 GLB 已分别回读<br>包络验证　 /　 机框、硬件占位与接口仍为概念')
+    p=head(6,'MEASUREMENT　 /　 FIT CHECK','打样前，先锁定这几组实测值','五组 STEP 与 GLB 已分别回读<br>包络验证　 /　 机框、硬件占位与接口仍为概念')
     p+='<table><thead><tr><th>布局</th><th>外包络 mm</th><th>CPU 散热</th><th>穿透扇后的空间</th><th>相对 v01</th></tr></thead><tbody>'
-    for row in [('直插','260 × 202 × 148','NH-D9L 110 mm','中心 34 mm，模组接头按 24 mm 计','+34.5%'),('平铺','300 × 65 × 304','AXP90-X47 FULL 47 mm','扇盘投影内无主板、电源或线带','+2.6%'),('夹心','300 × 107 × 174','AXP90-X36 36 mm','15.9–18.9 mm，仍对着主板背面','−3.3%'),('原 v01','176 × 108 × 304','AXP90-X36 36 mm','12–15 mm，来自原始模型','基准')]:
+    for row in [('直插','260 × 202 × 148','NH-D9L 110 mm','中心 34 mm，模组接头按 24 mm 计','+34.5%'),('直插 1U 竖放','148.5 × 204 × 259','NH-D9L 110 mm','中心 159.3 mm，内存、24 针与 DC 局部遮挡','+35.8%'),('平铺','300 × 65 × 304','AXP90-X47 FULL 47 mm','扇盘投影内无主板、电源或线带','+2.6%'),('夹心','300 × 107 × 174','AXP90-X36 36 mm','15.9–18.9 mm，仍对着主板背面','−3.3%'),('原 v01','176 × 108 × 304','AXP90-X36 36 mm','12–15 mm，来自原始模型','基准')]:
         p+='<tr>'+''.join('<td>'+i+'</td>' for i in row)+'</tr>'
     p+='</tbody></table><div class="read">只摆 170 × 170 × 49、244 × 112 × 41、125 × 100 × 63.5 三个正交硬盒，夹心可到 4.80 L，平铺可到 4.83 L。两者都未含结构、接口、供电与风道。</div>'
-    p+='<div class="two lab"><div class="frame"><h2>机械尺寸与线材</h2><p><b>01　显卡实装</b>　量主板元件面至卡顶、接好线后的净高和插槽中心至风扇面的距离。模型依次按 115.5、135.5 和 37.5 mm 预留，接头必须留有余量。</p><p><b>02　外框与接口</b>　量显卡圆角、挡片两端、接口外伸和拔插空间。直插正面开口按 R12.2、显卡按 R11 留缝。换成方角硬盒，边角会相交。</p><p><b>03　电源</b>　确认实际型号、模组位置和 16 针锁扣朝向。选对应电源的一体线，插到底后不得靠盖板压弯。电源保持原装封闭。</p></div>'
-    p+='<div class="frame"><h2>原型验证顺序</h2><p><b>04　干装</b>　先装主板、卡、散热和 SFX，再试所有线材与外部插头。复核承重、绝缘、拆装、CPU 风扇间隙、各开口以及平铺机身的稳定性。</p><p><b>05　链路</b>　用同一显卡做直插对照。转接方案在负载下回读 PCIe 4.0 ×16，并测试冷启动、唤醒和持续负载，排查降速及总线错误。</p><p><b>06　散热</b>　同室温、同功率和风扇策略下，对比裸机与装壳的游戏、CPU 单负载和双负载。记录 CPU、GPU 热点、SSD、风扇转速及噪声。</p></div></div>'
+    p+='<div class="two lab"><div class="frame"><h2>机械尺寸与线材</h2><p><b>01　显卡实装</b>　量主板元件面至卡顶、接好线后的净高和插槽中心至风扇面的距离。模型依次按 115.5、135.5 和 37.5 mm 预留，接头必须留有余量。</p><p><b>02　外框与接口</b>　量显卡圆角、挡片两端、接口外伸和拔插空间。D77 正面开口按 R12.2、显卡按 R11 留缝。方角硬盒会相交。U78 开口 R9.5，每边搭接 1.5 mm。</p><p><b>03　电源</b>　确认实际型号、模组位置和 16 针锁扣朝向。选对应电源的一体线，插到底后不得靠盖板压弯。电源保持原装封闭。Flex 另量线长与 6.5 mm 走线侧。</p></div>'
+    p+='<div class="frame"><h2>原型验证顺序</h2><p><b>04　干装</b>　先装主板、卡、散热和电源，再试所有线材与外部插头。复核承重、绝缘、拆装、CPU 风扇间隙、各开口以及平铺和竖放机身的稳定性。</p><p><b>05　链路</b>　用同一显卡做直插对照。转接方案在负载下回读 PCIe 4.0 ×16，并测试冷启动、唤醒和持续负载，排查降速及总线错误。</p><p><b>06　散热</b>　同室温、同功率和风扇策略下，对比裸机与装壳的游戏、CPU 单负载和双负载。记录 CPU、GPU 热点、SSD、电源进气温度、风扇转速及噪声。</p></div></div>'
     p+='<div class="links"><h2>尺寸与外形依据</h2><div>'+'　 ·　 '.join(f'<a href="{url}">{tag}</a>' for tag,url in links)+'</div></div>'
-    p+=foot(5,'STEP 单位 mm，GLB 单位 m。风扇叶片与部分线材仅在网格里显示。已查名义尺寸，实际装配、温升和加工细节待验证。')
+    p+=foot(6,'STEP 单位 mm，GLB 单位 m。风扇叶片与部分线材仅在网格里显示。已查名义尺寸，实际装配、温升和加工细节待验证。')
     return p
 def makepages():
-    for k,v in zip(names,['direct','flat','sandwich']): cards[k]['dims']=data[v]['dims_mm']
-    html='<html lang="zh-CN"><meta charset="utf-8"><style>'+styles+'</style>'+sheet_one()+sheet_two()+sheet_three()+portrait()+sheet_four()+'</html>'
+    for k,v in overview.items(): cards[k]['dims']=data[v]['dims_mm']
+    html='<html lang="zh-CN"><meta charset="utf-8"><style>'+styles+'</style>'+sheet_one()+sheet_two()+sheet_three()+portrait()+flex()+sheet_four()+'</html>'
     f=Path("work/sheets.html").resolve();f.write_text(html)
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('chromium-browser'),headless=True)

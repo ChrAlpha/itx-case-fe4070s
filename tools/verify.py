@@ -22,14 +22,16 @@ def verify():
         assert archive.testzip() is None
         assert len(archive.infolist()) == 17
     data = json.loads((ROOT / "models/dimensions.json").read_text())
-    for name in ("v01", "direct", "flat", "sandwich", "portrait"):
+    for name in ("v01", "direct", "flat", "sandwich", "portrait", "flex"):
         d = data[name]
         assert math.isclose(math.prod(d["dims_mm"]) / 1e6, d["liters"], abs_tol=1e-7)
-    for name, count in (("FE4070S-layouts.pdf", 5), ("FE4070S-A4.pdf", 3)):
+    for name, count in (("FE4070S-layouts.pdf", 6), ("FE4070S-A4.pdf", 3)):
         with pymupdf.open(ROOT / "docs" / name) as document:
             assert len(document) == count, name
             for page in document:
                 assert page.get_text().strip(), (name, page.number)
+                if name.endswith("layouts.pdf") and page.number == 4:
+                    assert "U78" in page.get_text() and "7.85" in page.get_text()
                 if name.endswith("A4.pdf"):
                     assert abs(page.rect.width * 25.4 / 72 - 297) < 1e-3
                     assert abs(page.rect.height * 25.4 / 72 - 210) < 1e-3
@@ -39,7 +41,7 @@ def verify():
                         for d in page.get_drawings()
                     ), page.number
     html = (ROOT / "viewer/index.html").read_text()
-    assert all(x in html for x in ("顶部出线", "显卡向右出线", "WebGL 2"))
+    assert all(x in html for x in ("顶部出线", "显卡向右出线", "WebGL 2", 'data-id="U78"'))
     assert not re.search(r'<(?:script|img|link)[^>]+(?:src|href)=["\']https?://', html)
     for document in (ROOT / "README.md", ROOT / "docs/design.md", ROOT / "docs/reproduction.md"):
         for link in re.findall(r'\]\(([^)]+)\)', document.read_text()):

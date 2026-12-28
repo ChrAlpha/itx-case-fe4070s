@@ -4,6 +4,7 @@ import math,json
 import numpy as np
 from shapely.geometry import Point,box
 from shapely.ops import unary_union
+import flex
 OUT=Path('export')
 OUT.mkdir(exist_ok=True)
 def sideways_boxes(blocks):
@@ -76,6 +77,38 @@ def airflow(b,c,y0,rt=46):
             seen.append({'next_solid':name,'clear_mm':round(y-y0,3),'projected_percent':round(area/disk.area*100,3)})
             remain=remain.difference(box(x,z,u,w))
     return {'axis':'+Y','xz':c,'R':rt,'y_start':y0,'projected_ray_hits':seen,'open_percent':round(remain.area/disk.area*100,3)}
+def flex_budget():
+    # Apply the same rigid rotation and translation as the CAD assembly.
+    def upright_box(a, b):
+        return ((a[2], a[1]+2.5, flex.DIMS[2]-b[0]),
+                (b[2], b[1]+2.5, flex.DIMS[2]-a[0]))
+
+    boxes = {k: upright_box(*box) for k, box in direct.items()
+             if k not in ('SFX', 'PSU_DC_24', 'GPU_20_elbow')}
+    boxes.update(Flex_ATX=flex.PSU, DC_exit=flex.DC, GPU_elbow=flex.ELBOW,
+                 Flat_lead=flex.BRIDGE)
+    result = check(flex.DIMS, boxes)
+    result['air'] = airflow(boxes, (75, 57), 43.5)
+    result['air']['center_to_rear_inner_plane_mm'] = 202.8 - 43.5
+    result['air']['scope'] = ('Projected boxes only, excluding wire sweeps, frame, '
+                              'grille and fan hub. Not an airflow rate.')
+    result['desk_cm2'] = flex.DIMS[0] * flex.DIMS[1] / 100
+    result['stack_mm'] = {
+        'width_board_seated_card_power_lid': [11.5, 115.5, 20, 1.5],
+        'depth_bezel_gap_card_to_board_clearance_rear': [1.5, 1, 199.76, .54, 1.2],
+        'height_head_shroud_tip_pad_base_feet': [12.5, 243.5, 1, 1.2, .8],
+    }
+    np.testing.assert_allclose(list(map(sum, result['stack_mm'].values())), flex.DIMS)
+    result['arithmetic_only'] = {}
+    for label, dims in (
+        ('bare_direct_with_20_mm_allowance', (147, 199.76, 255.43)),
+        ('centered_bezel_with_feet', (148.5, 204, 269.3)),
+        ('conventional_36_mm_allowance', (164.5, 204, 259)),
+    ):
+        result['arithmetic_only'][label] = {'dims_mm': dims, 'liters': round(vol(dims), 8)}
+    return result
+
+
 def enumeration():
     # Every axis-aligned packing has a separating axis and order for each pair.
     # Minimise extents via longest paths per axis, keeping the board's orientation fixed.
@@ -104,6 +137,7 @@ def enumeration():
 r={'scope':'External AABB in mm, excluding detachable external plugs. Equipment layout only. Nominal not measured. No manufacturing fit, insertion, electrical, thermal or noise sign-off.',
 'v01':{'dims_mm':[176,108,304],'liters':5.778432,'air':airflow(old,(59,251),43)},
 'direct':check([260,202,148],direct),
+'flex':flex_budget(),
 'sandwich':check([300,107,174],sideways_boxes(sandwich)),
 'flat':check([300,65,304],planar),
 'direct_alternates':{str(a):round(vol(a),6) for a in [[244,197.85,125],[244,197.85,135.5],[248,202,148],[260,202,164],[260,202,168],[284,202,148],[260,202,128],[260,202,150]]},

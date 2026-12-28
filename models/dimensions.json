@@ -1158,5 +1158,337 @@
     "clearance_test": "2D swept-disk first intercept depth, no fan hub, no local wires or sheet beyond the isolated component boxes. Plane cuts do not represent flow or noise.",
     "orientation": "NVIDIA guide p.10 warns against I/O brackets facing downward. All current candidate models use horizontal or upward I/O. The supplied original v01 used downward I/O.",
     "direct_cable": "NVIDIA guide p.3 explicitly permits a >=300 W PCIe Gen5 16-pin native cable. The adapter-only warning on pp.4/8 is read in the context of the adapter option, corroborated by the FE product page Power Compatibility Option 2. Exact 20 mm cable/PSU/FE fit remains unverified."
+  },
+  "flex": {
+    "dims_mm": [
+      148.5,
+      204,
+      259
+    ],
+    "liters": 7.846146,
+    "non_overlapping_boxes": {
+      "FE_body": [
+        [
+          23,
+          2.5,
+          3
+        ],
+        [
+          127,
+          43.5,
+          246.5
+        ]
+      ],
+      "FE_tongue": [
+        [
+          15,
+          39.2,
+          116
+        ],
+        [
+          23,
+          40.8,
+          204
+        ]
+      ],
+      "FE_retaining_tab": [
+        [
+          119.7,
+          3.8,
+          247
+        ],
+        [
+          120.6,
+          45.71,
+          258.43
+        ]
+      ],
+      "FE_bracket": [
+        [
+          0.53,
+          5.5,
+          246.5
+        ],
+        [
+          119.7,
+          44.24,
+          247.36
+        ]
+      ],
+      "B650I": [
+        [
+          9.9,
+          32.260000000000005,
+          74.5
+        ],
+        [
+          11.5,
+          202.26,
+          244.5
+        ]
+      ],
+      "AM5_backplate": [
+        [
+          6,
+          100.5,
+          115
+        ],
+        [
+          9.9,
+          185.5,
+          205
+        ]
+      ],
+      "AM5_and_IHS": [
+        [
+          11.5,
+          115.5,
+          132.5
+        ],
+        [
+          19.5,
+          170.5,
+          187.5
+        ]
+      ],
+      "NH_D9L": [
+        [
+          19.5,
+          95.5,
+          112.5
+        ],
+        [
+          129.5,
+          190.5,
+          207.5
+        ]
+      ],
+      "VRM_IO": [
+        [
+          11.5,
+          44.3,
+          209
+        ],
+        [
+          55,
+          187.5,
+          246
+        ]
+      ],
+      "EPS": [
+        [
+          11.5,
+          189.5,
+          217
+        ],
+        [
+          47,
+          201.5,
+          236
+        ]
+      ],
+      "DDR5_estimate": [
+        [
+          11.5,
+          56.5,
+          92
+        ],
+        [
+          57.5,
+          198.5,
+          108.5
+        ]
+      ],
+      "ATX24": [
+        [
+          11.5,
+          125.5,
+          75
+        ],
+        [
+          50,
+          177.5,
+          90
+        ]
+      ],
+      "M2": [
+        [
+          11.5,
+          47.5,
+          116
+        ],
+        [
+          34,
+          85.5,
+          198
+        ]
+      ],
+      "Flex_ATX": [
+        [
+          59,
+          53,
+          106
+        ],
+        [
+          140.5,
+          93.5,
+          256
+        ]
+      ],
+      "DC_exit": [
+        [
+          84.75,
+          53,
+          82
+        ],
+        [
+          114.75,
+          79,
+          106
+        ]
+      ],
+      "GPU_elbow": [
+        [
+          127,
+          26.5,
+          97
+        ],
+        [
+          147,
+          52,
+          123
+        ]
+      ],
+      "Flat_lead": [
+        [
+          141.5,
+          52,
+          97
+        ],
+        [
+          147,
+          99.5,
+          123
+        ]
+      ]
+    },
+    "pair_count": 136,
+    "conflicts": {},
+    "air": {
+      "axis": "+Y",
+      "xz": [
+        75,
+        57
+      ],
+      "R": 46,
+      "y_start": 43.5,
+      "projected_ray_hits": [
+        {
+          "next_solid": "DC_exit",
+          "clear_mm": 9.5,
+          "projected_percent": 5.565
+        },
+        {
+          "next_solid": "DDR5_estimate",
+          "clear_mm": 13.0,
+          "projected_percent": 0.784
+        },
+        {
+          "next_solid": "ATX24",
+          "clear_mm": 82.0,
+          "projected_percent": 2.916
+        }
+      ],
+      "open_percent": 90.735,
+      "center_to_rear_inner_plane_mm": 159.3,
+      "scope": "Projected boxes only, excluding wire sweeps, frame, grille and fan hub. Not an airflow rate."
+    },
+    "desk_cm2": 302.94,
+    "stack_mm": {
+      "width_board_seated_card_power_lid": [
+        11.5,
+        115.5,
+        20,
+        1.5
+      ],
+      "depth_bezel_gap_card_to_board_clearance_rear": [
+        1.5,
+        1,
+        199.76,
+        0.54,
+        1.2
+      ],
+      "height_head_shroud_tip_pad_base_feet": [
+        12.5,
+        243.5,
+        1,
+        1.2,
+        0.8
+      ]
+    },
+    "arithmetic_only": {
+      "bare_direct_with_20_mm_allowance": {
+        "dims_mm": [
+          147,
+          199.76,
+          255.43
+        ],
+        "liters": 7.50063043
+      },
+      "centered_bezel_with_feet": {
+        "dims_mm": [
+          148.5,
+          204,
+          269.3
+        ],
+        "liters": 8.1581742
+      },
+      "conventional_36_mm_allowance": {
+        "dims_mm": [
+          164.5,
+          204,
+          259
+        ],
+        "liters": 8.691522
+      }
+    },
+    "orientation": "Upright, exposed FE at -Y. Direct PCIe. GPU, board and AC face +Z. Internal Flex ATX, 0.8 mm pads included.",
+    "front_window_mm": {
+      "width": 101,
+      "height": 240.5,
+      "radius": 9.5,
+      "overlap": 1.5,
+      "air_gap": 1
+    },
+    "power": "Athena Power AP-MFATX80P868 housing only. Fixed lead exit and 20 mm angled connection assumed. No verified cable, adapter or installation.",
+    "exports": {
+      "step_valid": true,
+      "step_mm": [
+        [
+          -8.881784197001e-16,
+          -1.8179902028236938e-14,
+          0.0
+        ],
+        [
+          148.5,
+          204.0,
+          259.0
+        ]
+      ],
+      "solid_count": 619,
+      "glb_mm": [
+        [
+          -8.881784618863365e-16,
+          -4.482525653829972e-15,
+          0.0
+        ],
+        [
+          148.499995470047,
+          203.99999618530273,
+          259.0000033378601
+        ]
+      ],
+      "glb_groups": 90
+    }
   }
 }
