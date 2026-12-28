@@ -3,33 +3,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>4070 SUPER FE · 三种 ITX 布局</title>
+<title>4070 SUPER FE · 四种 ITX 布局</title>
 <style>
 *{box-sizing:border-box}body{margin:0;--ink:#17201f;--fog:#535f5f;--hair:#ccd1cf;--sea:#006b62;--paper:#f0f2ef;--hi:#a9f2d7;font-family:Inter,"Segoe UI","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
 main{width:min(1520px,95%);margin:auto;padding-bottom:30px}button,input,a{font:inherit}a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}button{color:var(--ink);cursor:pointer;background:none;border:0;font-size:14px;padding:10px 14px;white-space:nowrap;line-height:1.4;border-radius:6px}
 button:hover{background:#0000000c}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #16a483;outline-offset:2px}button[aria-pressed=true]{color:#fff;background:#1d2b2a}
 b,strong{font-weight:650}p{margin:0}h1,h2,h3{margin:0;font-weight:660;letter-spacing:-.03em}header,.space,.tool,.tools,.tabbar,.swatch{display:flex;align-items:center}header,.space,.tools{justify-content:space-between}
 header{padding:20px 0 18px;border-bottom:1px solid var(--hair);flex-wrap:wrap;gap:8px}h1{font-size:23px;display:flex;gap:15px;align-items:center}h1 span{color:#75817f;font-weight:400}h1 svg{width:48px;color:var(--ink)}.meta,.kicker,small{font-size:12px;color:var(--fog);letter-spacing:.03em}.code,.kicker{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:.08em}.kicker{color:var(--sea)}
-.tabs{gap:10px;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr)}.tabs button{display:flex;align-items:center;padding:15px 18px;border:1px solid var(--hair);font-size:16px;font-weight:650;border-radius:8px;text-align:left;gap:12px}.tabs button em{color:var(--sea);font-weight:500;font-style:normal;margin-left:auto}.tabs button[aria-pressed=true] em,.tabs button[aria-pressed=true] .code{color:var(--hi)}.tabs button .code{color:#677472}
+.tabs{gap:10px;margin:16px 0;display:grid;grid-template-columns:repeat(4,1fr)}.tabs button{display:flex;align-items:center;padding:15px 18px;border:1px solid var(--hair);font-size:16px;font-weight:650;border-radius:8px;text-align:left;gap:12px}.tabs button em{color:var(--sea);font-weight:500;font-style:normal;margin-left:auto}.tabs button[aria-pressed=true] em,.tabs button[aria-pressed=true] .code{color:var(--hi)}.tabs button .code{color:#677472}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(312px,27%);background:#fff;border:1px solid var(--hair);border-radius:13px;overflow:hidden}
 .viewport{background:#e3e7e5;min-width:0;display:flex;flex-direction:column}.image{display:flex;flex:1;position:relative;min-height:420px;aspect-ratio:1.64;width:100%;background:radial-gradient(ellipse at 45% 55%,#f3f5f4,#dfe4e2 80%);overflow:hidden}
 canvas,img{width:100%;height:100%;position:absolute;inset:0;display:block}canvas{cursor:grab;touch-action:none}canvas:active{cursor:grabbing}img{object-fit:contain;pointer-events:none;background:#b4b7ba}.image .help{position:absolute;left:16px;bottom:14px;display:inline-flex;gap:10px;align-items:center;pointer-events:none;background:#f8faf8e8;border:1px solid #ccd3d06e;color:#304240;padding:6px 10px;font-size:12px;border-radius:6px}
 .tools{background:#f9fbfa;flex-wrap:wrap;padding:9px 12px;gap:5px;border-top:1px solid var(--hair)}.tool{gap:3px;flex-wrap:wrap}.tool button{font-size:13px;padding:8px 11px}.slider{font-size:13px;padding:0 6px;display:flex;align-items:center;gap:9px}.slider input{max-width:96px}input[type=range]{accent-color:#176e62;cursor:pointer;vertical-align:middle}
 .side{padding:clamp(18px,1.8vw,30px);border-left:1px solid var(--hair);display:flex;flex-direction:column;justify-content:space-between;gap:17px}h2{font-size:26px;line-height:1.32;margin-top:7px}.vol{font-size:57px;line-height:1.1;letter-spacing:-.055em;font-weight:550;margin:18px 0 5px}.vol span{font-size:26px;letter-spacing:0;font-weight:400}.dims{font-size:18px;letter-spacing:.02em;font-weight:540}.delta{color:var(--sea);font-size:13px;margin-top:4px}.notes{border-top:1px solid var(--hair);padding-top:13px;display:grid;gap:13px}.notes p,.calc p{color:var(--fog);font-size:14px;line-height:1.7}.notes b{display:block;margin-bottom:3px}.dim{color:var(--fog)}.specs{font-size:13px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}.specs b{text-align:right}.swatch{gap:4px}.swatch:before{content:"";display:inline-block;border-radius:2px;width:9px;height:9px;background:#12a99f}.swatch.gold:before{background:#e49226}
-.below{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}.box{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:19px 23px}h3{font-size:17px;margin-bottom:11px}.bars{display:grid;gap:9px}.barrow{display:grid;grid-template-columns:83px 1fr 70px;align-items:center;gap:12px;font-size:13px}.line{background:#e6ebe8;border-radius:2px;overflow:hidden}.bar{height:10px;background:#8b9a97}.barrow.on .bar{background:#00786c}.barrow.on b,.barrow.on span{color:var(--sea);font-weight:700}.barrow b{font-weight:500;text-align:right}.calc input{display:block;width:100%;margin:12px 0 3px}.calc strong{font-size:18px;white-space:nowrap;font-weight:650;color:var(--sea)}
+.below{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}.box{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:19px 23px}h3{font-size:17px;margin-bottom:11px}.bars{display:grid;gap:9px}.barrow{display:grid;grid-template-columns:88px 1fr 70px;align-items:center;gap:12px;font-size:13px}.line{background:#e6ebe8;border-radius:2px;overflow:hidden}.bar{height:10px;background:#8b9a97}.barrow.on .bar{background:#00786c}.barrow.on b,.barrow.on span{color:var(--sea);font-weight:700}.barrow b{font-weight:500;text-align:right}.calc input{display:block;width:100%;margin:12px 0 3px}.calc strong{font-size:18px;white-space:nowrap;font-weight:650;color:var(--sea)}
 .calc .space{gap:6px;flex-wrap:wrap}.calc p{font-size:13px;margin-top:7px}.calc select{background:white;color:var(--ink);border:1px solid var(--hair);border-radius:5px;padding:5px 9px;font:inherit}details{border-top:1px solid var(--hair);margin-top:18px;padding:13px 0}summary{cursor:pointer;font-weight:600;padding:3px 0}.refs{font-size:13px;color:var(--fog);display:grid;gap:8px;margin-top:12px}.refs a{white-space:nowrap}footer{font-size:12px;color:var(--fog);margin-top:7px}button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}
 @media(min-width:1600px){.image{max-height:730px}}
 @media(max-width:1120px){.tabs button{font-size:15px;gap:8px;padding:14px}.side{gap:15px}h2{font-size:22px}.vol{font-size:48px}.image{min-height:420px}.tool button{padding:8px}.tools{justify-content:center}.below{grid-template-columns:1fr 1fr}.meta{font-size:11px}.specs{gap:6px}.box{padding:17px}}
-@media(max-width:840px){.stage{grid-template-columns:1fr}.side{border:none;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr}.notes{grid-column:1/-1;grid-template-columns:1fr 1fr}.specs{align-content:center}.image{aspect-ratio:1.3;min-height:310px}.tabs button{gap:7px;font-size:14px;padding:12px}.tabs .code{display:none}.below{grid-template-columns:1fr}.tools{justify-content:space-between}.meta{font-size:12px}}
-@media(max-width:570px){main{width:94%}header{padding:14px 0 10px}h1{font-size:18px;gap:8px}h1 svg{width:36px}.tabs{gap:5px;margin:11px 0}.tabs button{display:block;padding:9px 0;text-align:center;font-size:13px}.tabs button em{font-weight:400;font-size:12px;display:block;margin-top:2px}.tools{padding:7px;justify-content:center;gap:5px}.tool button{font-size:13px;padding:7px 10px}.image{aspect-ratio:1.1;min-height:280px}.side{padding:17px;display:flex;align-items:stretch;gap:13px}.notes{display:grid;grid-template-columns:1fr;gap:11px}.vol{font-size:41px;margin-top:8px}.dims{font-size:17px}.side .head{display:grid;grid-template-columns:1fr auto;align-items:end}.side .head .kicker{grid-column:1/-1}.head .delta,.head .dims{grid-column:1/-1}.head h2{font-size:21px}.barrow{grid-template-columns:76px 1fr 61px;gap:8px}.notes p{font-size:13px}.meta{font-size:clamp(10px,2.8vw,12px)}.image .help{bottom:9px;left:9px}.slider{font-size:12px}.slider input{width:80px}.calc select{font-size:13px;padding:5px}.calc strong{font-size:16px}.below{gap:10px;margin-top:10px}.box{padding:16px}.tabs button[aria-pressed=true] em{color:var(--hi)}}
+@media(max-width:840px){.stage{grid-template-columns:1fr}.side{border:none;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr 1fr}.notes{grid-column:1/-1;grid-template-columns:1fr 1fr}.specs{align-content:center}.image{aspect-ratio:1.3;min-height:310px}.tabs button{gap:5px;font-size:14px;padding:12px 8px}.tabs .code{display:none}.below{grid-template-columns:1fr}.tools{justify-content:space-between}.meta{font-size:12px}}
+@media(max-width:570px){main{width:94%}header{padding:14px 0 10px}h1{font-size:18px;gap:8px}h1 svg{width:36px}.tabs{gap:5px;margin:11px 0}.tabs button{display:block;padding:9px 0;text-align:center;font-size:13px}.tabs button em{font-weight:400;font-size:12px;display:block;margin-top:2px}.tools{padding:7px;justify-content:center;gap:5px}.tool button{font-size:13px;padding:7px 10px}.image{aspect-ratio:1.1;min-height:280px}.side{padding:17px;display:flex;align-items:stretch;gap:13px}.notes{display:grid;grid-template-columns:1fr;gap:11px}.vol{font-size:41px;margin-top:8px}.dims{font-size:17px}.side .head{display:grid;grid-template-columns:1fr auto;align-items:end}.side .head .kicker{grid-column:1/-1}.head .delta,.head .dims{grid-column:1/-1}.head h2{font-size:21px}.barrow{grid-template-columns:84px 1fr 61px;gap:8px}.notes p{font-size:13px}.meta{font-size:clamp(10px,2.8vw,12px)}.image .help{bottom:9px;left:9px}.slider{font-size:12px}.slider input{width:80px}.calc select{font-size:13px;padding:5px}.calc strong{font-size:16px}.below{gap:10px;margin-top:10px}.box{padding:16px}.tabs button[aria-pressed=true] em{color:var(--hi)}}
 </style>
 <main>
-<header><h1><svg width="47" height="23" viewBox="0 0 47 23" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 H15 L32 21 H41 Q45 21 45 17 V6 Q45 2 41 2 H32 L15 21 H6 Q2 21 2 17 V6 Q2 2 6 2Z"/></g></svg>4070 SUPER FE <span> / </span> 机箱布局</h1><div class="meta">Ryzen 7 7700  ·  MSI MPG B650I EDGE WIFI  ·  SFX 100 mm</div></header>
+<header><h1><svg width="47" height="23" viewBox="0 0 47 23" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 H15 L32 21 H41 Q45 21 45 17 V6 Q45 2 41 2 H32 L15 21 H6 Q2 21 2 17 V6 Q2 2 6 2Z"/></g></svg>4070 SUPER FE <span> / </span> 机箱布局</h1><div class="meta">Ryzen 7 7700  ·  MSI MPG B650I EDGE WIFI  ·  SFX / 1U Flex</div></header>
 <nav class="tabs" aria-label="比较布局">
-<button data-id="D77" aria-pressed="true"><span class="code">01</span> 显卡直插 <em>7.77 L</em></button>
+<button data-id="D77" aria-pressed="true"><span class="code">01</span> SFX 直插 <em>7.77 L</em></button>
 <button data-id="F59" aria-pressed="false"><span class="code">02</span> 单层平铺 <em>5.93 L</em></button>
 <button data-id="S56" aria-pressed="false"><span class="code">03</span> 错位夹心 <em>5.59 L</em></button>
+<button data-id="U78" aria-pressed="false"><span class="code">04</span> 1U 直插 <em>7.85 L</em></button>
 </nav>
 <section class="stage">
 <div class="viewport">
@@ -64,23 +65,24 @@ canvas,img{width:100%;height:100%;position:absolute;inset:0;display:block}canvas
 </aside></section>
 <section class="below">
 <div class="box"><h3>外包络体积对比</h3><div class="bars" id="bars"></div>
-<p style="margin-top:10px"><small>竖放含 24 mm 底座。外接插头、桌面通风净空与额外支架另计。</small></p></div>
+<p style="margin-top:10px"><small>SFX 竖放含 24 mm 底座，1U 竖放含 0.8 mm 脚垫。外接插头、桌面通风净空与额外支架另计。</small></p></div>
 <div class="box calc">
-<h3>直插横放 · 换线后会多高</h3>
-<div class="space"><label for="h">接线后所需净高（含余量）</label><strong id="p"></strong></div>
+<h3 id="calc"></h3>
+<div class="space"><label for="h">接线后所需净距（含余量）</label><strong id="p"></strong></div>
 <input type="range" min="125" max="160" step=".5" value="135.5" id="h">
-<div class="space"><select id="type" aria-label="供电高度情景">
+<div class="space"><select id="type" aria-label="显卡供电线情景">
 <option value="135.5">直角线预算 +20 mm</option>
 <option value="151.5">普通线预算 +36 mm</option>
-<option value="154.5">SFF 通用净高参考</option>
+<option value="154.5">SFF 通用净距参考</option>
 <option value="0" disabled>自定义实测值</option></select><strong id="metric"></strong></div>
-<p>按现有底面 260 × 202 mm 估算。从主板元件面量起，加 11.5 mm 底部堆叠和 1 mm 局部盖片，向上取整，结构高度暂按至少 140 mm。此处只换算尺寸，三维模型固定为 148 mm。</p>
+<p id="basis"></p>
 </div></section>
 <details><summary>口径、局限与尺寸来源</summary>
 <div class="refs">
-<p>三种布局均为概念排布。直插横放和竖放共用机身。图面为 CAD 光线追踪渲染，使用名义包络和近似的功能表面。STEP 为毫米，GLB 为米，坐标均为 Z 向上。叶片及部分线束只在网格中显示。色块表示净空或线束预算。三维分解用于看清相对位置。</p>
-<p>显卡按安装手册的 244 × 112 × 41 mm 预留，假定实卡外框约 104 mm 宽，圆角 R11，插好后从主板元件面到卡顶 115.5 mm。插槽中心离板边按约 7.7 mm，挡片折边按 11.43 mm 估算。直插机框横放，显卡长边朝左右，主板平放。显卡 I/O 在左，电源 AC 在后。竖放时 I/O 朝上，24 mm 底座留给底部 SFX 风扇进气，外包络约 8.49 L。NVIDIA 手册 p.10 要求 I/O 挡片避免向下。</p>
-<p>夹心改为横放，显卡输出朝右，主板 I/O 朝左，电源交流口向上。平铺的主板与显卡接口在左，电源 AC 朝上，薄机身竖放需检查稳定性。电源均借用 2024 SF750 的裸机尺寸，端子仅为示意。机框支撑、实际装配路径、配线、抗倾覆、PCIe 训练、温升与噪声仍待验证。直插 CPU 净高约 126.5 mm，可研究同体积 125 mm NH-U9S。查看器仍显示 110 mm NH-D9L。</p>
+<p>四种布局均为概念排布。SFX 直插的横放和竖放共用机身，1U 直插使用独立机身。图面为 CAD 光线追踪渲染，使用名义包络和近似的功能表面。STEP 为毫米，GLB 为米，坐标均为 Z 向上。叶片及部分线束只在网格中显示。色块表示净空或线束预算。三维分解用于看清相对位置。</p>
+<p>显卡按安装手册的 244 × 112 × 41 mm 预留，假定实卡外框约 104 mm 宽，圆角 R11，插好后从主板元件面到卡顶 115.5 mm。插槽中心离板边按约 7.7 mm，挡片折边按 11.43 mm 估算。SFX 直插机框横放，显卡长边朝左右，主板平放。显卡 I/O 在左，电源 AC 在后。竖放时 I/O 朝上，24 mm 底座留给底部 SFX 风扇进气，外包络约 8.49 L。NVIDIA 手册 p.10 要求 I/O 挡片避免向下。</p>
+<p>1U 直插沿用同一主板与显卡基准，显卡、主板 I/O 和电源 AC 都朝上。宽 148.5 mm 由 11.5 mm 主板堆叠、115.5 mm 插卡高度、20 mm 弯头预算和 1.5 mm 侧板组成。正面开口 101 × 240.5 mm，每边遮住显卡外缘 1.5 mm。同一基准下只算硬件的长方体为 147 × 199.76 × 255.43 mm，约 7.50 L，尚未计入边框与电源走线，也只在这组插槽位置和 20 mm 线材假设下成立。NVIDIA 建议整机电源至少 650 W。AP-MFATX80P868 只用于外壳占位，固定线长、接口与 16 针供电能力需向厂商核实。</p>
+<p>夹心改为横放，显卡输出朝右，主板 I/O 朝左，电源交流口向上。平铺的主板与显卡接口在左，电源 AC 朝上，薄机身竖放需检查稳定性。SFX 方案的电源借用 2024 SF750 裸机尺寸，端子仅为示意。机框支撑、实际装配路径、配线、抗倾覆、PCIe 训练、温升与噪声仍待验证。SFX 直插的 CPU 净高约 126.5 mm，可研究同体积 125 mm NH-U9S。查看器仍显示 110 mm NH-D9L。</p>
 <p>参考页面需联网打开。查看器本身离线运行。</p>
 <div id="sources"></div>
 </div>
@@ -91,7 +93,7 @@ canvas,img{width:100%;height:100%;position:absolute;inset:0;display:block}canvas
 <script>
 const DATA=__CARDS__, pictures=__PICS__;
 const $=id=>document.getElementById(id);
-const ids=Object.keys(DATA), n=val=>val.toFixed(2);
+const n=val=>val.toFixed(2), liters=id=>DATA[id].dims.reduce((a,b)=>a*b)/1e6, V01=5.778432;
 let current='D77',photo=0,viewer=null,enabled=false;
 function pressed(el,state){el.setAttribute('aria-pressed',String(state))}
 function hint(){ $('hint').innerHTML = !enabled?'离线效果图 · 未启用 WebGL 2':photo>=0?'拖动进入三维视图':viewer.air?'<span class="swatch">排风区</span><span class="swatch gold">供电区</span>':'拖动旋转 · 滚轮缩放' }
@@ -109,35 +111,43 @@ function setPhoto(i){
  if(viewer)viewer.allowZoom(i<0);if(i<0)viewer.paint();
  hint();
 }
-const rows=[['直插 · 竖放',8.490464,'D77-vertical'],['直插 · 横放',7.77296,'D77'],['平铺',5.928,'F59'],['原 v01',5.778432,'ref'],['夹心',5.5854,'S56']];
+const rows=[['SFX 直插竖放','D77-vertical'],['1U 直插竖放','U78'],['SFX 直插横放','D77'],['平铺','F59'],['原 v01','ref'],['夹心','S56']].map(([name,id])=>[name,id==='ref'?V01:liters(id),id]);
 $('bars').innerHTML=rows.map(([name,v,id])=>'<div data-bar="'+id+'" class="barrow"><span>'+name+'</span><div class="line"><div class="bar" style="width:'+100*v/rows[0][1]+'%"></div></div><b>'+n(v)+' L</b></div>').join('');
+const budgets={
+ D77:{title:'SFX 直插横放 · 换线后会多高',size:p=>Math.max(140,Math.ceil(p+12.5)),face:260*202,
+  basis:'按现有底面 260 × 202 mm 估算。从主板元件面量起，加 11.5 mm 底部堆叠和 1 mm 局部盖片，向上取整，结构高度暂按至少 140 mm。此处只换算尺寸，三维模型固定为 148 mm。'},
+ U78:{title:'1U 直插竖放 · 换线后会多宽',size:p=>Math.max(148.5,p+13),face:204*259,
+  basis:'按现有侧面 204 × 259 mm 估算。从主板元件面量起，加 11.5 mm 主板堆叠和 1.5 mm 侧板。电源外侧保留 6.5 mm 走线区，宽度至少 148.5 mm。此处只换算尺寸，三维模型固定为 148.5 mm。'}};
 function choose(id){
  current=id;
  const c=DATA[id];
  $('standing').hidden=!id.startsWith('D77');
  $('standing').textContent=id==='D77-vertical'?'看横放':'看竖放';
- document.querySelector('[data-id="D77"] em').textContent=id==='D77-vertical'?'8.49 L':'7.77 L';
+ document.querySelector('[data-id="D77"] em').textContent=n(liters(id==='D77-vertical'?id:'D77'))+' L';
  if(viewer)viewer.use();
  document.querySelectorAll('[data-id]').forEach(el=>pressed(el,el.dataset.id===(id==='D77-vertical'?'D77':id)));
  document.querySelectorAll('[data-bar]').forEach(el=>el.classList.toggle('on',el.dataset.bar===id));
  for(const k of ['id','title','cpu','link','power','why','text','risk'])$(k).textContent=c[k];
  $('dims').textContent=c.dims.join(' × ')+' mm';
- const v=c.dims.reduce((a,b)=>a*b)/1e6;
+ const v=liters(id), [name,ref]=id==='U78'?[' SFX 竖放',liters('D77-vertical')]:['原 v01 ',V01], gap=Math.abs(v-ref);
  $('liters').innerHTML=n(v)+' <span>L</span>';
- $('change').textContent='比原 v01 '+(v>5.778432?'增加 ':'减少 ')+(Math.abs(v-5.778432)>1?Math.abs(v-5.778432).toFixed(2)+' L':Math.round(Math.abs(v-5.778432)*1000)+' mL');
+ $('change').textContent='比'+name+(v>ref?'增加 ':'减少 ')+(gap>1?n(gap)+' L':Math.round(gap*1000)+' mL');
+ changeH();
  setPhoto(0)
 }
 $('standing').onclick=()=>choose(current==='D77'?'D77-vertical':'D77');
 document.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>choose(el.dataset.id));
 document.querySelectorAll('[data-pic]').forEach(el=>el.onclick=()=>setPhoto(+el.dataset.pic));
 function changeH(){
- const p=+$('h').value,h=Math.max(140,Math.ceil(p+12.5));
+ const p=+$('h').value,c=budgets[current]||budgets.D77,size=c.size(p);
+ $('calc').textContent=c.title;
+ $('basis').textContent=c.basis;
  $('p').textContent=p.toFixed(1)+' mm';
  $('type').value=[135.5,151.5,154.5].includes(p)?String(p):'0';
- $('metric').textContent=h+' mm  /  '+n(260*202*h/1e6)+' L'
+ $('metric').textContent=size+' mm  /  '+n(size*c.face/1e6)+' L'
 }
 $('h').oninput=changeH;$('type').onchange=()=>{$('h').value=$('type').value;changeH()};
-choose('D77');changeH();
+choose('D77');
 document.querySelectorAll('.webgl').forEach(el=>el.hidden=true)
 </script>
 <script type="module">
@@ -184,10 +194,17 @@ try{
  const models={},zones=new T.Group(); scene.add(zones);
  let root,hidden=false,air=false,ex=0;
  const shifts={
+ U78:{gpu:[0,-90,0],board:[24,0,0],cpu:[95,30,16],psu:[40,0,130],wire:[110,0,-30],lid:[190,0,0],case:[0,0,0],stand:[0,0,-34]},
  'D77-vertical':{gpu:[0,-90,0],board:[24,0,0],cpu:[95,30,16],psu:[30,0,-65],wire:[64,0,-40],lid:[170,0,0],case:[0,0,0],stand:[0,0,-34]},
  D77:{gpu:[0,-90,0],board:[0,0,24],cpu:[-16,30,95],psu:[65,0,30],wire:[40,0,64],lid:[0,0,170],case:[0,0,0]},
  F59:{gpu:[0,-58,-28],board:[-20,-32,34],cpu:[-20,-120,34],psu:[52,-42,28],wire:[50,-64,0],lid:[0,-180,0],case:[0,45,0],riser:[0,0,-26]},
  S56:{gpu:[0,-70,-22],board:[-24,53,0],cpu:[-24,116,0],psu:[10,70,0],wire:[0,-32,-48],lid:[0,-144,0],riser:[0,0,55],case:[0,0,0]}};
+ const views={
+ U78:{home:V(.65,-1,.36),air:V(1,.5,.2),explode:V(.8,-1,.4)},
+ 'D77-vertical':{home:V(.65,-1,.36),air:V(.8,.24,-.6),explode:V(.8,-1,.4)},
+ D77:{home:V(.58,-1,.48),air:V(1,.24,.67),explode:V(.68,-1,.56)},
+ F59:{home:V(.58,-1,.48),air:V(-.3,1,.22),explode:V(1,-.68,.36)},
+ S56:{home:V(.58,-1,.48),air:V(.35,1,.67),explode:V(.7,-1,.45)}};
  function paint(){renderer.render(scene,camera)}
  function overlay(geo,position,color){
    const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,opacity:.27,depthWrite:false}));
@@ -200,11 +217,10 @@ try{
    overlay(new T.CylinderGeometry(46,46,d,54),[x,y+d/2,z],0x10ad98);
    for(const [a,b] of def.space){overlay(new T.BoxGeometry(...a.map((v,i)=>b[i]-v)),a.map((v,i)=>(v+b[i])/2),0xf69625)}
  }
- const front=new T.Vector3(.58,-1,.48);
  function fit(rot=false){
   const r=canvas.parentElement.getBoundingClientRect(),ratio=r.width/r.height;
   renderer.setSize(r.width,r.height,false);
-  const dir=rot===true?(current==='D77-vertical'?V(.65,-1,.36):front):(rot||camera.position.clone().sub(ctl.target));
+  const dir=rot===true?views[current].home:(rot||camera.position.clone().sub(ctl.target));
   camera.position.copy(dir).normalize().multiplyScalar(1100);camera.lookAt(0,0,0);
   const rotInv=camera.quaternion.clone().invert(), bb=new T.Box3();
   for(const m of root.children){
@@ -241,8 +257,8 @@ try{
  ctl.enableZoom=false;viewer={use,neutral,paint,allowZoom(yes){ctl.enableZoom=yes},get air(){return air}};
  $('rotate').onclick=()=>setPhoto(-1);
  $('hide').onclick=()=>{setPhoto(-1);hidden=!hidden;if(!hidden)air=false;refresh()};
- $('air').onclick=()=>{setPhoto(-1);air=!air;hidden=true;ex=0;refresh(air?{'D77-vertical':V(.8,.24,-.6),D77:V(1,.24,.67),F59:V(-.3,1,.22),S56:V(.35,1,.67)}[current]:true)};
- $('explode').oninput=e=>{setPhoto(-1);const start=ex===0;air=false;hidden=false;ex=+e.target.value/100;refresh(start?{'D77-vertical':V(.8,-1,.4),D77:V(.68,-1,.56),F59:V(1,-.68,.36),S56:V(.7,-1,.45)}[current]:false)};
+ $('air').onclick=()=>{setPhoto(-1);air=!air;hidden=true;ex=0;refresh(air?views[current].air:true)};
+ $('explode').oninput=e=>{setPhoto(-1);const start=ex===0;air=false;hidden=false;ex=+e.target.value/100;refresh(start?views[current].explode:false)};
  $('home').onclick=()=>{neutral();setPhoto(-1)};
  canvas.addEventListener('pointerdown',()=>{if(photo!==-1)setPhoto(-1)},true);
 
