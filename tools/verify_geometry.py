@@ -156,6 +156,11 @@ def verify(directory):
         np.testing.assert_allclose(bounds(step), target, atol=1e-3, rtol=0)
         np.testing.assert_allclose(glb.bounds * 1000, target, atol=1e-3, rtol=0)
         assert set(glb.geometry) == {p["name"] for p in parts}, code
+        # OCC expands bounds by cached mesh deflection after tessellation.
+        # Check nominal dimensions and filter solid pairs on the original B-reps.
+        if code == "U78":
+            verify_flex(recorded[key], glb, step)
+        checks = intersections(reservations)
         for p in parts:
             if "shape" in p:
                 vertices, _ = p["shape"].tessellate(.12, .18)
@@ -167,9 +172,6 @@ def verify(directory):
                 generated, glb.geometry[p["name"]].bounds * 1000,
                 atol=1e-3, rtol=0, err_msg=f'{code}/{p["name"]}',
             )
-        if code == "U78":
-            verify_flex(recorded[key], glb, step)
-        checks = intersections(reservations)
         contacts = []
         for p in parts:
             if "mesh" not in p:

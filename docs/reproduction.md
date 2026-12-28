@@ -28,7 +28,7 @@ uv run python tools/verify_geometry.py
 
 The first command checks [the artifact manifest](../validation/artifacts.sha256), the unmodified input ZIP, dimension arithmetic, PDF page geometry, the 100 mm calibration lines and documentation links.
 
-The second imports all four STEP and GLB assemblies, checks their units and outer bounds, constructs each source assembly again and compares every part bound after applying the same tessellation. It repeats the eligible cross-group CAD and frame-reservation checks and mesh contact checks. Its report is written under build/geometry-verification.json. Same-component internals, actual assembly paths and thermal performance remain outside its scope.
+The second imports all five STEP and GLB assemblies, checks their units and outer bounds, constructs each source assembly again and compares every part bound after applying the same tessellation. It repeats the eligible cross-group CAD and frame-reservation checks and mesh contact checks. For U78 it also checks the recorded budgets, direct PCIe placement, front opening, power endpoints and axial clearance. Its report is written under build/geometry-verification.json. Same-component internals, actual assembly paths and thermal performance remain outside its scope.
 
 ## Regenerate the presentation and models
 
@@ -36,14 +36,14 @@ The second imports all four STEP and GLB assemblies, checks their units and oute
 uv run python tools/rebuild.py
 ```
 
-This command performs the original sequence in an isolated build directory.
+This command performs the generation sequence in an isolated build directory.
 
 1. Generate each CAD assembly and GLB in its own Python process.
 2. Render exterior, interior and rear views using the corresponding mesh set.
 3. Render the three overview images.
 4. Recalculate the rectangular envelope study.
 5. Build the self-contained HTML from the vendored Three.js code.
-6. Generate the five presentation sheets and three A4 gauges.
+6. Generate the six presentation sheets and three A4 gauges.
 7. Exercise the generated HTML on desktop, mobile and with WebGL disabled.
 
 The main outputs appear under build/export. Intermediate meshes, renders, screenshots and browser observations appear under build/work. Checked-in artifacts are left unchanged.
@@ -60,6 +60,7 @@ Render pixels and PDF metadata may differ between environments. The useful repro
 | [flat.py](../tools/flat.py) | F59 planar layout |
 | [slim.py](../tools/slim.py) | S56 horizontal sandwich layout |
 | [upright.py](../tools/upright.py) | Upward-I/O D77 and intake plinth |
+| [flex.py](../tools/flex.py) | U78 direct Flex ATX layout, bezel and support |
 | [general.py](../tools/general.py) | Shared CAD and mesh construction |
 | [light.py](../tools/light.py) and [tiles.py](../tools/tiles.py) | Detailed views and overview views |
 | [content.py](../tools/content.py) and [gallery.html](../tools/gallery.html) | Viewer content and template |

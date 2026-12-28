@@ -2,6 +2,8 @@
 
 ## Findings
 
+The 1U Flex ATX variant [U78](#upright-1u-flex-atx) stands upright with an exposed, directly slotted GPU at **148.5 × 204 × 259 mm, 7.846 L**. A conventional power cable allowance raises the estimate to 8.692 L.
+
 The riserless arrangement with an upright SFX housing has a modelled external envelope of **260 × 202 × 148 mm, 7.773 L**. It assumes a 20 mm integrated right-angle GPU cable envelope and retains the stock bracket.
 
 The planar layout screens at **300 × 65 × 304 mm, 5.928 L**, with a clear projected flow-through fan outlet. The sandwich layout screens at **300 × 107 × 174 mm, 5.585 L**, with a narrow motherboard-back exhaust gap and unconnected riser endpoints.
@@ -10,23 +12,23 @@ These are packaging studies. Actual fit, link stability, temperature, noise, sup
 
 ## Files
 
-- Open [the offline viewer](../viewer/index.html) locally for the three layouts, two orientations of the direct layout, static renders, rotation, shell visibility, projected airflow reservations and exploded views.
-- [The presentation PDF](FE4070S-layouts.pdf) contains five presentation sheets.
+- Open [the offline viewer](../viewer/index.html) locally for four layouts, two orientations of the SFX direct layout, static renders, rotation, shell visibility, projected airflow reservations and exploded views.
+- [The presentation PDF](FE4070S-layouts.pdf) contains six presentation sheets.
 - [The A4 gauge PDF](FE4070S-A4.pdf) contains three A4 landscape gauges. Print at actual size and verify the 100 mm calibration with a ruler before comparing hardware.
-- [D77, F59 and S56 STEP and GLB files](../models) correspond to direct, planar and sandwich layouts. D77-vertical adds the 24 mm stand.
+- [U78, D77, F59 and S56 STEP and GLB files](../models) correspond to Flex ATX direct, SFX direct, planar and sandwich layouts. D77-vertical adds the 24 mm stand.
 - STEP coordinates are millimetres. GLB coordinates are metres. Both use Z-up. Blades and cable geometry can be mesh-only.
 - [dimensions.json](../models/dimensions.json) records nominal boxes, calculations and export checks. It is a report.
 - [tools](../tools) contains CAD, rendering, viewer and PDF generators. Hardware surfaces are illustrative.
 
 ## Inputs
 
-The owner requested an exposed RTX 4070 SUPER FE, Ryzen 7 7700 and SFX power supply, with the smallest volume for this one computer and Xikii FF04 as the visual reference. This numerical study preserves the original FE cooler and shroud to retain the requested design language. It uses an intact standard SFX housing. These are engineering assumptions of the evaluated layouts.
+The owner requested an exposed RTX 4070 SUPER FE, Ryzen 7 7700 and SFX power supply, with the smallest volume for this one computer and Xikii FF04 as the visual reference. This numerical study preserves the original FE cooler and shroud to retain the requested design language. The upright U78 study extends the PSU choice to an intact 1U Flex ATX unit. The earlier designs use intact standard SFX housings. These are engineering assumptions of the evaluated layouts.
 
-The supplied [4070-FE-concept-v01.zip](../references/4070-FE-concept-v01.zip) reports 176 × 108 × 304 mm, 5.778432 L. Its geometry supplies the old layout's coordinates. The computer reported MSI MPG B650I EDGE WIFI. The exact PSU was unavailable. This study uses the 2024 SF750 housing as a dimensional example. Connector positions, RAM height, fan centres, GPU shroud and socket datums remain assumptions.
+The supplied [4070-FE-concept-v01.zip](../references/4070-FE-concept-v01.zip) reports 176 × 108 × 304 mm, 5.778432 L. Its geometry supplies the old layout's coordinates. The computer reported MSI MPG B650I EDGE WIFI. The exact PSU was unavailable. The SFX study uses the 2024 SF750 housing as a dimensional example. Connector positions, RAM height, fan centres, GPU shroud and socket datums remain assumptions.
 
 The old script places GPU fingers and power on the same long edge. Photos show opposite edges. The revised layouts assign room to both edges. The old model also pointed its I/O downward. NVIDIA’s guide explicitly warns against that orientation. All current models use horizontal or upward I/O.
 
-## Direct layout
+## Direct SFX layout
 
 Board length plus the upright PSU's 63.5 mm dimension is 233.5 mm, 10.5 mm shorter than the nominal card. Actual model placements leave a 7 mm board-to-PSU gap.
 
@@ -45,6 +47,28 @@ A 36 mm conventional cable budget increases the case to about 164 mm high, 8.613
 At the flow-through fan centre there is 58 mm to the PSU housing. A 24 mm modular-end budget reduces it to 34 mm. A small projected RAM corner is closer. Wire bundles may obstruct more. Intended outlets are above the GPU and beside the PSU. Physical circulation and temperature tests are required.
 
 Standing the body with its I/O upward and adding the illustrated 24 mm intake plinth produces **148 × 202 × 284 mm, 8.490 L**. Footprint changes from about 525 to 299 cm². The GPU output face is about 12 mm below the top plane. The SFX intake faces downward into the plinth and the CPU exhaust faces up. Actual connector access, PSU intake resistance, recirculation and stability need testing. AC faces the rear.
+
+## Upright 1U Flex ATX
+
+[U78 STEP](../models/U78.step) · [GLB](../models/U78.glb) · [Front](../renders/flex.png) · [Inside](../renders/flex-inside.png) · [Rear](../renders/flex-back.png) · [Sheet 5](FE4070S-layouts.pdf#page=5)
+
+**148.5 × 204 × 259 mm, 7.846 L** including feet. The 150 mm length of the [Athena Power AP-MFATX80P868](https://www.athenapower.com/product/power-supply/flex-atx/ap-mfatx80p868) runs vertically. Its 40.5 mm thickness fits in the 52 mm between the back of the card and the NH-D9L, leaving 9.5 mm on the card side and 2 mm on the tower side. Its 81.5 mm width sits above the motherboard components, with 1.5 mm clearance to the estimated DIMM envelope. Other 1U housings can differ substantially. The AC inlet, GPU bracket and motherboard I/O face up. The PSU exhausts up, eliminating D77's bottom intake plinth.
+
+The upright D77 model is 25 mm taller and 0.644 L larger. The footprint actually grows from 298.96 to 302.94 cm². Compared with the separate SFX sheet-metal study with the same overlapping bezel (150 × 204.5 × 284 mm, 8.712 L), U78 saves 0.866 L. That comparison includes changes to the casing and base.
+
+| Axis | Fixed stack in mm | Total |
+| --- | --- | --- |
+| Width | 11.5 to board face + 115.5 seated card + 20 power + 1.5 side panel | 148.5 |
+| Depth | 1.5 front + 1 gap + 37.5 to slot + 162.26 to board edge + 0.54 gap + 1.2 rear | 204 |
+| Height | 12.5 I/O end + 243.5 shroud + 1 tip support + 1.2 base + 0.8 feet | 259 |
+
+These three spans set the minimum box **with these exact allowances**. The board and card are fixed to each other by the slot. Even with no PSU or frame, keeping the seated dimensions, 20 mm cable allowance and original flange gives the D77 arithmetic reference of 147 × 199.76 × 255.43 mm, 7.501 L. Dropping the power allowance as well leaves 127 × 199.76 × 255.43 mm, 6.480 L, with no usable GPU power path. Neither calculation establishes a global optimum. The assumed shroud is 243.5 × 104 mm with R11 corners. The fingers, mounting bracket and power are separate. Confirm the actual 244 × 112 × 41 mm card against those datums.
+
+**Exposed face.** The 101 × 240.5 mm R9.5 opening overlaps the FE outline by 1.5 mm per side in projection. The panel stands 1 mm clear of the card. The intake ring has 3.6 mm lateral margin. Low-contrast satin lines extend the FE cross. The top and bottom bezel margins are 14 and 3.7 mm. Matching the 14 mm top margin at both ends would add 10.3 mm, giving 269.3 mm overall and 8.158 L with the same feet. This is a sizing alternative only.
+
+**Power.** The 800 W housing meets the [guide's 650 W rating threshold](https://www.nvidia.com/content/geforce-gtx/GEFORCE_RTX_4070_SUPER_User_Guide_Rev1.pdf#page=3). The manufacturer's connector list mentions a converter. The [20 mm angled lead example](https://www.moddiy.com/products/6178/Angled-ATX-3.0-12VHPWR-600W-PCIe-5.0-16-to-16-Pin-Native-Power-Cable.html) only informs the GPU-end space allowance. Compatibility with this PSU and FE remains unconfirmed. In particular, the space between PSU and side panel is 6.5 mm. Only the thin section of a lead can cross there. Require full engagement, latch clearance and an uncompressed cable path. The 24 mm DC exit zone and illustrative GPU, ATX and EPS paths omit spare leads, any adapter block and excess cable length. The [36 mm ordinary cable allowance](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4070-family/) would increase width to 164.5 mm and volume to 8.692 L, about 52.84 mL per added millimetre. The viewer calculates this alternative with fixed geometry.
+
+**Cooling.** The assumed Ø92 mm flow-through fan faces a Ø98 mm rear grille. The centreline extends 159.3 mm to the rear inner plane. In the block projection, the DC exit, DIMMs and ATX connector intercept 5.565%, 0.784% and 2.916% of the disk respectively. The remaining 90.735% excludes wire sweeps, support details, grille and hub. This fraction describes projection only. Check the 9.5 mm space supplying the PSU intake, hot air recirculation, CPU inlet temperature, fan noise, top plug access, retention and tipping under cable loads on a prototype.
 
 ## Planar layout
 
@@ -66,27 +90,29 @@ The two riser endpoints face in opposite directions. Only the endpoints are rese
 
 ## Scope of calculations
 
-Volumes use external rectangular bounds including modeled fixed metal. Detachable external plugs and operating ventilation clearance are excluded. Only the direct vertical version includes its support plinth.
+Volumes use external rectangular bounds including modeled fixed metal. Detachable external plugs and operating ventilation clearance are excluded. D77 upright includes its intake plinth and U78 includes its feet.
 
-A screening enumeration uses blocks of 170 × 170 × 49, 244 × 112 × 41 and 125 × 100 × 63.5. There are 36 orientation combinations and 216 separating-axis assignments per combination. The best parallel class is 4.797 L and the flat class is 4.835 L. These figures omit cables, structure, socket constraints and working airflow.
+The SFX screening enumeration uses blocks of 170 × 170 × 49, 244 × 112 × 41 and 125 × 100 × 63.5. There are 36 orientation combinations and 216 separating-axis assignments per combination. The best parallel class is 4.797 L and the flat class is 4.835 L. These figures omit cables, structure, socket constraints and working airflow.
 
-The airflow projection records the first solid swept by an assumed 92 mm disk. Original geometry obstructs at 12–15 mm. The revised sandwich obstructs at 15.9–18.9 mm. Direct centre clearance is 34 mm after the connector budget. Planar has clear projection. These calculations contain no pressure, turbulence or heat model.
+The airflow projection records the first solid swept by an assumed 92 mm disk. Original geometry obstructs at 12–15 mm. The revised sandwich obstructs at 15.9–18.9 mm. D77 centre clearance is 34 mm after the connector budget. Planar has clear projection. These calculations contain no pressure, turbulence or heat model.
 
 A radiator, pump, hoses or custom heatpipes could alter packaging. This study has no evidence for their numerical volume advantage. CPU cooling already fits below the GPU-height limit in the direct case. Prototypes retain the stock FE cooler and sealed PSU.
 
 ## Verification evidence
 
-Direct, planar and sandwich CAD checks consider 3,739, 2,978 and 2,182 eligible pairs respectively. Broad-phase overlap leaves 31, 16 and 7 CAD intersections to calculate. Modeled cross-group solids and frame-to-hardware reservations have no positive-volume intersection with the assumed R11 GPU. A square-corner counterexample overlaps the direct bezel. Measure the actual card radius.
+Direct, planar and sandwich CAD checks consider 3,739, 2,978 and 2,182 eligible pairs respectively. Broad-phase overlap leaves 31, 16 and 7 CAD intersections to calculate. Modeled cross-group solids and frame-to-hardware reservations have no positive-volume intersection with the assumed R11 GPU. A square-corner counterexample overlaps the D77 bezel. Measure the actual card radius.
+
+U78 adds 3,041 eligible CAD pairs with 21 exact intersections evaluated and three frame reservation checks. No positive overlap was found. The model also checks the fingers against the socket, the bezel gap and fan ring, and an axial probe to the rear opening.
 
 Mesh collision checks find contact only at the illustrated power connection destinations. Riser endpoints and same-group internal details are outside that contact check.
 
-All four STEP assemblies read back valid and match stated bounds. GLB independently matches bounds and object counts of 98, 90, 77 and 103. This confirms geometry and units. Actual component dimensions, mounting holes, loaded supports, PCB keepouts, AC/DC harnesses, assembly and electrical safety need design work.
+All five STEP assemblies read back valid and match stated bounds. GLB independently matches bounds and object counts of 98 (D77), 90 (F59), 77 (S56), 103 (D77 upright) and 90 (U78). This confirms geometry and units. Actual component dimensions, mounting holes, loaded supports, PCB keepouts, AC/DC harnesses, assembly and electrical safety need design work.
 
-Chromium tests covered 1440 × 920 and 390 × 844 with software WebGL 2. Four layouts, twelve static views, orbit, shell visibility, reservations, exploded views, reset and calculator inputs were exercised. A 1152 × 800 run with WebGL disabled checked static fallback. No page exceptions or external network requests occurred. Reference links open when selected. Physical mobile browsers remain untested.
+Chromium tests covered 1440 × 920 and 390 × 844 with software WebGL 2. Five model configurations, fifteen static views, orbit, shell visibility, reservations, exploded views, reset and calculator inputs were exercised. A 1152 × 800 run with WebGL disabled checked static fallback. No page exceptions or external network requests occurred. Reference links open when selected. Physical mobile browsers remain untested.
 
-All four models were also regenerated from the delivered source in an isolated directory. Group names, assembly bounds and each part bound match the delivered GLB files. The source-rebuild report records those results.
+All five models were also regenerated from the delivered source in an isolated directory. Group names, assembly bounds and each part bound match the delivered GLB files. The original source-rebuild report covers the SFX models. The current verification script also checks U78.
 
-PDF coordinates confirm A4 page size and a 100 mm calibration line. Actual printer scaling needs checking. Presentation pages were rasterised and inspected. The evidence directory retains observed results.
+PDF coordinates confirm A4 page size and a 100 mm calibration line. Actual printer scaling needs checking. Presentation pages were rasterised and inspected. The evidence directory retains historical results. The current rebuild writes its observations under build/work.
 
 The planar layout is a useful physical experiment for a sub-6 L target with an open flow-through outlet. Direct is appropriate when riser elimination and taller cooling take priority. The 5.59 L sandwich remains a tighter packaging experiment subject to riser, RAM and exhaust verification.
 

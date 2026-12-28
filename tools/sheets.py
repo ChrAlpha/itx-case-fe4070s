@@ -226,7 +226,7 @@ def foot(n,txt):return f'<footer><div>{txt}</div><span class="id">FE　 /　 {n:
 def blocks(data):
     return '<div class="callouts">'+''.join(f'<div><h3>{h}</h3><strong>{r}</strong><p>{p}</p></div>' for h,r,p in data)+'</div>'
 def sheet_one():
-    page=head(1,'LAYOUT STUDY','一张公版卡，三种紧凑布局','Ryzen 7 7700　 /　 MSI MPG B650I EDGE WIFI<br>完整 SFX　 /　 2024 SF750 外形参考')
+    page=head(1,'LAYOUT STUDY','一张公版卡，三种 SFX 布局','Ryzen 7 7700　 /　 MSI MPG B650I EDGE WIFI<br>SFX 以 2024 SF750 为参考　 /　 1U 直插见第 5 页')
     page+='<div class="three">'
     for code,shot,name,v,d,desc in [
         ('D77','hero','01　显卡直插','7.77','260 × 202 × 148 mm','立放 SFX，CPU 预留 110 mm 双塔。<br>显卡直接入槽，体积比原方案增加约 2.0 L。'),
@@ -269,15 +269,15 @@ def portrait():
     p+=foot(4,'竖放共用直插机身与供电预算，I/O 朝上。NVIDIA 安装手册 p.10 要求挡片避免朝下，旧版向下出线的摆法已调整。')
     return p
 def flex():
-    p=head(5,'DIRECT　 /　 FLEX ATX','换用 1U 电源，竖放直插能压到多小','148.5 × 204 × 259 mm　 /　 含脚垫 7.85 L<br>显卡、主板与交流接口向上　 /　 无转接线')
+    p=head(5,'DIRECT　 /　 FLEX ATX','换用 1U 电源，竖放直插能压到多小','148.5 × 204 × 259 mm　 /　 含脚垫 7.85 L<br>显卡直插　 /　 显卡、主板与交流接口向上')
     p+='<div class="flex"><div class="frame"><div class="row"><h2>U78 · 电源立在显卡与 CPU 塔散之间</h2><span class="id">YZ　 /　 XZ</span></div>'+flex_section()
     p+='<p>穿透扇中心正对后面板，但内存、24 针和 DC 出线会局部挡住 Ø92 投影盘。电源右侧只留 6.5 mm 走薄线。线长、接头插满后的净空和电源进气温度都要实测。</p></div><div class="shots">'
-    for f,label in [('flex-1420','正面　/　FE 外露，四边各压 1.5 mm'),('flex_inside-1300','内部　/　电源夹在卡与塔散之间'),('flex_back-1100','背面　/　穿透风朝后，顶部出线')]:
+    for f,label in [('flex-1420','正面　/　FE 外露，每边搭接 1.5 mm'),('flex_inside-1300','内部　/　电源夹在卡与塔散之间'),('flex_back-1100','背面　/　穿透风朝后，顶部出线')]:
         src=Path('work/'+f+'.png').resolve().as_uri()
         p+=f'<div><img class="pic" src="{src}"><p>{label}</p></div>'
     p+='<div><div class="pic pair">'+front_pair()+'</div><p>对比　/　同比例正面，单位 mm</p></div></div></div>'
     p+=blocks([
-        ('相对 D77 竖放','8.49 → 7.85 L　/　−7.6%','底面几乎不变，省下的主要是 24 mm 进气底座。D77 若换同款正面外框为 8.71 L，平放为 7.77 L。'),
+        ('相对 D77 竖放','8.49 → 7.85 L　/　−7.6%','主要省去 24 mm 进气底座。沿用同款外露前框的 SFX 钣金方案为 8.71 L。U78 下边框收至 3.7 mm。'),
         ('同一基准的算术参考','7.50 L','147 × 199.76 × 255.43 mm，沿用直插基准和 20 mm 供电。未含机框，电源走线未证实，并非绝对极限。'),
         ('36 mm 常规走线','164.5 mm　/　8.69 L','仅为算术推算，每宽 1 mm 约多 52.8 mL。20 mm 须用专用直角线，本电源尚无经确认可用的线材。')])
     p+=foot(5,'名义包络投影，虚线为被遮挡或叠加的轮廓。电源外形参考 <a href="https://www.athenapower.com/product/power-supply/flex-atx/ap-mfatx80p868">Athena Power AP-MFATX80P868 800 W</a>，不构成电源或线材的选购建议。')
@@ -288,7 +288,7 @@ def sheet_four():
     for row in [('直插','260 × 202 × 148','NH-D9L 110 mm','中心 34 mm，模组接头按 24 mm 计','+34.5%'),('直插 1U 竖放','148.5 × 204 × 259','NH-D9L 110 mm','中心 159.3 mm，内存、24 针与 DC 局部遮挡','+35.8%'),('平铺','300 × 65 × 304','AXP90-X47 FULL 47 mm','扇盘投影内无主板、电源或线带','+2.6%'),('夹心','300 × 107 × 174','AXP90-X36 36 mm','15.9–18.9 mm，仍对着主板背面','−3.3%'),('原 v01','176 × 108 × 304','AXP90-X36 36 mm','12–15 mm，来自原始模型','基准')]:
         p+='<tr>'+''.join('<td>'+i+'</td>' for i in row)+'</tr>'
     p+='</tbody></table><div class="read">只摆 170 × 170 × 49、244 × 112 × 41、125 × 100 × 63.5 三个正交硬盒，夹心可到 4.80 L，平铺可到 4.83 L。两者都未含结构、接口、供电与风道。</div>'
-    p+='<div class="two lab"><div class="frame"><h2>机械尺寸与线材</h2><p><b>01　显卡实装</b>　量主板元件面至卡顶、接好线后的净高和插槽中心至风扇面的距离。模型依次按 115.5、135.5 和 37.5 mm 预留，接头必须留有余量。</p><p><b>02　外框与接口</b>　量显卡圆角、挡片两端、接口外伸和拔插空间。直插正面开口按 R12.2、显卡按 R11 留缝。方角硬盒会相交。U78 开口 R9.5，每边压 1.5 mm。</p><p><b>03　电源</b>　确认实际型号、模组位置和 16 针锁扣朝向。选对应电源的一体线，插到底后不得靠盖板压弯。电源保持原装封闭。Flex 另量线长与 6.5 mm 走线侧。</p></div>'
+    p+='<div class="two lab"><div class="frame"><h2>机械尺寸与线材</h2><p><b>01　显卡实装</b>　量主板元件面至卡顶、接好线后的净高和插槽中心至风扇面的距离。模型依次按 115.5、135.5 和 37.5 mm 预留，接头必须留有余量。</p><p><b>02　外框与接口</b>　量显卡圆角、挡片两端、接口外伸和拔插空间。D77 正面开口按 R12.2、显卡按 R11 留缝。方角硬盒会相交。U78 开口 R9.5，每边搭接 1.5 mm。</p><p><b>03　电源</b>　确认实际型号、模组位置和 16 针锁扣朝向。选对应电源的一体线，插到底后不得靠盖板压弯。电源保持原装封闭。Flex 另量线长与 6.5 mm 走线侧。</p></div>'
     p+='<div class="frame"><h2>原型验证顺序</h2><p><b>04　干装</b>　先装主板、卡、散热和电源，再试所有线材与外部插头。复核承重、绝缘、拆装、CPU 风扇间隙、各开口以及平铺和竖放机身的稳定性。</p><p><b>05　链路</b>　用同一显卡做直插对照。转接方案在负载下回读 PCIe 4.0 ×16，并测试冷启动、唤醒和持续负载，排查降速及总线错误。</p><p><b>06　散热</b>　同室温、同功率和风扇策略下，对比裸机与装壳的游戏、CPU 单负载和双负载。记录 CPU、GPU 热点、SSD、电源进气温度、风扇转速及噪声。</p></div></div>'
     p+='<div class="links"><h2>尺寸与外形依据</h2><div>'+'　 ·　 '.join(f'<a href="{url}">{tag}</a>' for tag,url in links)+'</div></div>'
     p+=foot(6,'STEP 单位 mm，GLB 单位 m。风扇叶片与部分线材仅在网格里显示。已查名义尺寸，实际装配、温升和加工细节待验证。')
